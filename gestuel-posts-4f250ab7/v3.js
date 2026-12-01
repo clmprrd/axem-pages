@@ -87,6 +87,8 @@ function carte(p) {
 }
 (function () {
   var b = document.getElementById('acces-clem'); if (!b) return;
+  var voir = false; try { voir = location.hash.indexOf('clem') >= 0 || localStorage.getItem('gs-acces-clem') === '1'; } catch (e) {}
+  if (!voir) { b.style.display = 'none'; return; }
   var on = function () { document.body.classList.add('clem'); b.textContent = 'Fermer l’accès Clément'; };
   try { if (localStorage.getItem('gs-acces-clem') === '1') on(); } catch (e) {}
   b.addEventListener('click', function () {
