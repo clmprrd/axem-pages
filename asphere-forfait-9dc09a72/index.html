@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Maquette : le futur écran du Groupe ARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--b:#2349FF;--c:#FAF6EA;--i:#12142B;--g:#6b6f85;--l:#e4dfcf;--ok:#17855a;--w:#c4790a}
+*{box-sizing:border-box}body{margin:0;font-family:'Instrument Sans',Arial,sans-serif;background:var(--c);color:var(--i);font-size:15px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0}
+.ban{background:var(--i);color:#fff;font-size:13px;padding:9px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ban b{color:#9fb2ff}.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 38px)}
+nav{background:#fff;border-right:1px solid var(--l);padding:18px 12px}
+.logo{font-family:Fraunces,Georgia,serif;font-size:20px;padding:0 10px 4px}.logo i{color:var(--b)}
+.soc{font-size:12px;color:var(--g);padding:0 10px 14px}
+nav button{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;font:inherit;cursor:pointer;color:var(--i)}
+nav button:hover{background:#f0ecdc}nav button.on{background:var(--b);color:#fff}
+nav .n{font-size:11px;background:#ffd9a8;color:#7a4400;border-radius:10px;padding:1px 7px}nav button.on .n{background:#fff;color:var(--b)}
+main{padding:26px 30px;max-width:1100px}
+.h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.h h1{font-size:30px}.h p{margin:4px 0 0;color:var(--g)}
+.grid{display:grid;gap:14px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}
+@media(max-width:860px){.app{grid-template-columns:1fr}nav{display:flex;flex-wrap:wrap;gap:4px}.g3,.g2{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:16px 18px}
+.card h3{font-size:17px;margin-bottom:8px}.big{font-family:Fraunces,Georgia,serif;font-size:34px;color:var(--b)}
+.mut{color:var(--g);font-size:13px}.row{display:flex;gap:10px;align-items:center}
+.tag{font-size:11px;border-radius:10px;padding:2px 8px;background:#e8edff;color:var(--b);white-space:nowrap}
+.tag.ok{background:#dff3ea;color:var(--ok)}.tag.w{background:#fdebd0;color:var(--w)}
+.btn{border:1px solid var(--b);background:#fff;color:var(--b);border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.btn.p{background:var(--b);color:#fff}.btn:hover{opacity:.88}
+.mail{display:grid;grid-template-columns:1fr;gap:8px;padding:12px 0;border-top:1px solid var(--l)}
+.mail:first-child{border-top:0}.mail .t{font-weight:600}.draft{background:#f6f8ff;border-left:3px solid var(--b);padding:9px 12px;border-radius:6px;font-size:13.5px}
+.done{opacity:.45}.pc{display:flex;gap:16px;align-items:center;justify-content:center;margin:12px 0}
+.mon{width:150px;height:96px;border:3px solid var(--i);border-radius:8px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:13px;text-align:center;padding:6px}
+.link{height:3px;flex:1;max-width:120px;background:repeating-linear-gradient(90deg,var(--b) 0 8px,transparent 8px 14px);animation:mv 1s linear infinite}@keyframes mv{to{background-position:14px 0}}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.mod{background:#fff;border:1px solid var(--l);border-radius:12px;padding:12px;cursor:pointer;text-align:left;font:inherit}.mod:hover{border-color:var(--b)}
+.mod b{display:block;margin-bottom:4px}.panel{margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--l)}th{font-size:12px;color:var(--g);border-top:0}
+.v{display:none}.v.on{display:block}
+</style></head><body>
+<div class="ban"><span><b>MAQUETTE</b> : le futur écran du Groupe ARA, sur des données d'exemple inventées. Aucune donnée réelle, rien ne part, rien n'est branché.</span><span>Cliquez partout : tout bouge.</span></div>
+<div class="app">
+<nav>
+<div class="logo">Groupe <i>ARA</i></div><div class="soc">Société : <select id="soc" style="font:inherit;border:1px solid var(--l);border-radius:6px"><option>TALINA</option><option>SR.C (GCE)</option><option>IMMO ARA</option></select></div>
+<button class="on" data-v="acc">Aujourd'hui</button>
+<button data-v="mail">Mails triés <span class="n" id="nm">4</span></button>
+<button data-v="ao">Veille des appels d'offres <span class="n" id="na">3</span></button>
+<button data-v="pc">Deux PC, une seule base</button>
+<button data-v="mod">Les modules</button>
+</nav>
+<main>
+
+<section class="v on" id="acc">
+<div class="h"><div><h1>Aujourd'hui</h1><p>Ce que vous avez à décider ce matin, rien d'autre.</p></div><span class="tag ok" id="sync0">Portable et fixe à jour</span></div>
+<div class="grid g3">
+<div class="card"><h3>Mails à valider</h3><div class="big" id="bm">4</div><div class="mut">brouillons prêts, rangés par affaire</div><p><button class="btn p" data-go="mail">Les ouvrir</button></p></div>
+<div class="card"><h3>Appels d'offres</h3><div class="big" id="ba">3</div><div class="mut">à décider : oui, non, plus tard</div><p><button class="btn p" data-go="ao">Décider en un clic</button></p></div>
+<div class="card"><h3>Dépense de l'IA ce mois-ci</h3><div class="big">38 €</div><div class="mut">sur un plafond de 120 € · alerte à 80 %</div><div style="height:8px;background:#eee;border-radius:5px;margin-top:10px"><div style="width:32%;height:8px;background:var(--b);border-radius:5px"></div></div></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>Votre semaine, avant et après</h3>
+<table><tr><th>Tâche</th><th>Avant</th><th>Avec l'application</th></tr>
+<tr><td>Ouvrir une à une les boîtes mail</td><td>3 boîtes, chaque matin</td><td>1 synthèse triée</td></tr>
+<tr><td>Répondre à la veille par mail</td><td>1 mail par case à cocher</td><td>1 clic dans la page</td></tr>
+<tr><td>Retrouver son travail sur l'autre PC</td><td>Le disque C du portable</td><td>Les mêmes données sur les deux PC</td></tr></table>
+<p class="mut">Les gains déjà mesurés chez vous (devis, appels d'offres, tarification) ne changent pas : l'application les met en un seul endroit.</p></div>
+</section>
+
+<section class="v" id="mail">
+<div class="h"><div><h1>Mails triés</h1><p>Chaque boîte arrive classée par affaire, avec un brouillon de réponse. Rien ne part sans votre clic.</p></div></div>
+<div class="card" id="mails">
+<div class="mail"><div class="row"><span class="t">Consultation éclairage, école de la commune de Lenoir</span><span class="tag">Affaire 26-014</span><span class="tag w">Date limite vendredi</span></div><div class="mut">Reçu à 7 h 42 sur la boîte TALINA · pièces jointes : règlement de consultation</div><div class="draft">Brouillon : « Bonjour, nous accusons réception de la consultation et déposerons notre offre avant la date limite… »</div><div class="row"><button class="btn p" onclick="ok(this,'Envoyé après votre clic (maquette : rien n\'est parti)')">Valider et envoyer</button><button class="btn" onclick="ok(this,'Brouillon à reprendre')">Modifier</button></div></div>
+<div class="mail"><div class="row"><span class="t">Question sur le devis climatisation, client Garnier</span><span class="tag">Affaire 26-009</span></div><div class="mut">Reçu à 8 h 05 sur la boîte SR.C</div><div class="draft">Brouillon : « Bonjour, voici les précisions demandées sur le poste 3 du devis… »</div><div class="row"><button class="btn p" onclick="ok(this,'Envoyé après votre clic (maquette : rien n\'est parti)')">Valider et envoyer</button><button class="btn" onclick="ok(this,'Brouillon à reprendre')">Modifier</button></div></div>
+<div class="mail"><div class="row"><span class="t">Attestation d'assurance à renouveler, sous-traitant électricité</span><span class="tag">Sous-traitance</span><span class="tag w">Échéance dans 9 jours</span></div><div class="mut">Détecté dans le suivi des attestations</div><div class="draft">Brouillon : « Bonjour, votre attestation arrive à échéance, pouvez-vous nous envoyer la nouvelle… »</div><div class="row"><button class="btn p" onclick="ok(this,'Envoyé après votre clic (maquette : rien n\'est parti)')">Valider et envoyer</button><button class="btn" onclick="ok(this,'Brouillon à reprendre')">Modifier</button></div></div>
+<div class="mail"><div class="row"><span class="t">Invitation à la réunion mensuelle du réseau</span><span class="tag">Réseau</span></div><div class="mut">Reçu hier soir</div><div class="draft">Brouillon : « Bonjour, c'est noté, je serai présent le jeudi… »</div><div class="row"><button class="btn p" onclick="ok(this,'Envoyé après votre clic (maquette : rien n\'est parti)')">Valider et envoyer</button><button class="btn" onclick="ok(this,'Brouillon à reprendre')">Modifier</button></div></div>
+</div></section>
+
+<section class="v" id="ao">
+<div class="h"><div><h1>Veille des appels d'offres</h1><p>Plus besoin de répondre par mail à chaque case à cocher : un clic suffit.</p></div></div>
+<div class="grid" id="aos">
+<div class="card ao"><div class="row"><h3 style="flex:1">Maîtrise d'œuvre, éclairage public, commune d'exemple</h3><span class="tag w">Limite dans 6 jours</span></div><div class="mut">Acheteur d'exemple · lot unique · pièces à fournir : DC1, DC2, mémoire technique</div><p style="margin:10px 0 0" class="row"><button class="btn p" onclick="dec(this,'Oui : dossier de réponse ouvert')">Oui, je réponds</button><button class="btn" onclick="dec(this,'Non : classé')">Non</button><button class="btn" onclick="dec(this,'Plus tard : rappel dans 3 jours')">Plus tard</button><button class="btn" onclick="alert('Maquette : ici s\'ouvre la page de téléchargement du dossier de consultation.')">Voir le dossier</button></p></div>
+<div class="card ao"><div class="row"><h3 style="flex:1">Rénovation énergétique d'un groupe scolaire, ville d'exemple</h3><span class="tag">Limite dans 12 jours</span></div><div class="mut">Électricité et climatisation · estimation indicative non publiée</div><p style="margin:10px 0 0" class="row"><button class="btn p" onclick="dec(this,'Oui : dossier de réponse ouvert')">Oui, je réponds</button><button class="btn" onclick="dec(this,'Non : classé')">Non</button><button class="btn" onclick="dec(this,'Plus tard : rappel dans 3 jours')">Plus tard</button></p></div>
+<div class="card ao"><div class="row"><h3 style="flex:1">Maintenance multitechnique, bâtiment tertiaire d'exemple</h3><span class="tag">Limite dans 19 jours</span></div><div class="mut">Contrat de 3 ans · visite de site obligatoire</div><p style="margin:10px 0 0" class="row"><button class="btn p" onclick="dec(this,'Oui : dossier de réponse ouvert')">Oui, je réponds</button><button class="btn" onclick="dec(this,'Non : classé')">Non</button><button class="btn" onclick="dec(this,'Plus tard : rappel dans 3 jours')">Plus tard</button></p></div>
+</div></section>
+
+<section class="v" id="pc">
+<div class="h"><div><h1>Deux PC, une seule base</h1><p>Le même travail sur le portable et sur le fixe, connexions comprises.</p></div></div>
+<div class="card"><div class="pc"><div class="mon">PC portable<br>(Pornichet)</div><div class="link"></div><div class="mon" style="background:#e8edff">Base partagée<br>hébergée en Europe</div><div class="link"></div><div class="mon">PC fixe<br>(bureau)</div></div>
+<div class="row" style="justify-content:center;gap:10px"><button class="btn p" onclick="sy()">Simuler une modification sur le portable</button></div>
+<p id="sylog" class="mut" style="text-align:center;margin-top:10px">Dernière synchronisation : à l'instant sur les deux PC.</p></div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card"><h3>Clés et accès</h3><div class="mut">Les clés ne sont jamais dans le code.</div><p><span class="tag ok">Clé IA : protégée</span> <span class="tag ok">Banque : lecture</span></p></div>
+<div class="card"><h3>Sauvegardes</h3><div class="mut">Chaque nuit, copie chiffrée, restauration testée.</div><p><span class="tag ok">Hier 02 h 10 : réussie</span></p></div>
+<div class="card"><h3>Plafond de dépense</h3><div class="mut">Alerte avant d'atteindre le plafond mensuel de l'IA.</div><p><span class="tag">38 € sur 120 €</span></p></div></div>
+</section>
+
+<section class="v" id="mod">
+<div class="h"><div><h1>Les modules</h1><p>Les écrans que vous avez déjà construits, rangés au même endroit. Cliquez sur un module.</p></div></div>
+<div class="mods" id="mods"></div><div class="card panel" id="mp"><span class="mut">Choisissez un module.</span></div>
+</section>
+
+</main></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function go(v){$$('.v').forEach(e=>e.classList.toggle('on',e.id===v));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+let m=4,a=3;
+function ok(b,t){const r=b.closest('.mail');r.classList.add('done');r.querySelector('.draft').textContent=t;b.parentNode.remove();m--;$('#nm').textContent=m;$('#bm').textContent=m}
+function dec(b,t){const c=b.closest('.ao');c.classList.add('done');b.parentNode.innerHTML='<span class="tag ok">'+t+'</span>';a--;$('#na').textContent=a;$('#ba').textContent=a}
+function sy(){const l=$('#sylog');l.textContent='Modification envoyée vers la base…';setTimeout(()=>{l.textContent='Le PC fixe a reçu la modification (maquette, 2 secondes).'},1200)}
+const mods={"Bandeau et accueil":"Connexion, choix de la société, carte « Aujourd'hui ».","Agenda et tâches":"Un seul calendrier : tâches, relances de devis, factures, attestations.","Mails":"Synthèse du matin, routage vers la bonne affaire, réponse en brouillon.","Clients":"Dossier client, sites, opérations, code affaire.","Contacts":"Contact dicté, carnets Google, anniversaires.","Devis":"Chiffrage, bibliothèque d'articles, devis à la trame.","Affaires et commandes":"Lecture de la commande, budget, planning.","Études":"Moteurs de calcul et note de calcul PDF.","Plans":"Jeux de plans d'exécution, dossier technique, DOE.","Suivi de production":"Budget vendu, engagé, dépensé ; alerte de dérive.","Sous-traitance":"Contrats, DC4, situations, attestations à échéance.","Sécurité":"Plan de prévention, consignes, PPSPS.","Dépannage":"Demandes d'intervention et suivi.","Facturation":"Préparation des factures, validation humaine.","Communication":"Posts préparés et programmés, rapport de la semaine.","Veille des appels d'offres":"Consultations repérées, dates limites, décision en un clic."};
+$('#mods').innerHTML=Object.keys(mods).map(k=>`<button class="mod" data-k="${k}"><b>${k}</b><span class="tag ok">Dans votre application</span></button>`).join('');
+$$('.mod').forEach(b=>b.onclick=()=>{$('#mp').innerHTML='<h3>'+b.dataset.k+'</h3><p>'+mods[b.dataset.k]+'</p><p class="mut">Dans la formation : on le valide avec vos vrais dossiers, on le relie à la base partagée, on le teste.</p>'});
+</script></body></html>
