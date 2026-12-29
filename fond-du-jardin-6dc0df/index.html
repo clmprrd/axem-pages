@@ -1,0 +1,1843 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10342b">
+<title>Le Fond du Jardin, abris de jardin en bois</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Gloock;src:url(fonts/gloock.woff2) format("woff2");font-display:block}
+@font-face{font-family:Hanken;src:url(fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--vert:#10342b;--vert2:#1d4a3d;--creme:#f6eedc;--bois:#c4925c;--feu:#f0a344;--encre:#13251f;--fs:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--vert);-webkit-text-size-adjust:100%}
+body{font:var(--fs)/1.45 Hanken,system-ui,sans-serif;color:var(--encre);overflow-x:clip;background:var(--creme)}
+h1,h2,.grand,.marque{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(38px,6vw,84px);line-height:1;margin-bottom:.35em}
+h2{font-size:clamp(28px,3.1vw,46px);line-height:1.04;text-wrap:balance}
+p+p{margin-top:.6em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--feu);outline-offset:3px}
+[hidden]{display:none!important}
+
+header{position:sticky;top:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--vert);color:var(--creme)}
+.marque{font-size:22px;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;padding:10px 2px}
+.puce{display:flex;gap:10px;align-items:baseline;background:var(--creme);color:var(--encre);border-radius:40px;padding:8px 16px;white-space:nowrap;text-decoration:none;min-height:44px}
+.puce b{font-weight:700}
+
+#jardin,#traits,#poignee,.etiquette{display:none}
+.carte{background:var(--creme);border-radius:22px;padding:28px}
+.fixe{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto 18px;border-radius:18px;aspect-ratio:8/5;object-fit:cover}
+main>section{padding:28px 16px;max-width:1200px;margin:0 auto}
+main>section .carte{max-width:720px;margin:0 auto}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 var(--fs)/1 Hanken,sans-serif;background:var(--feu);color:#1d1206;border:0;border-radius:50px;padding:0 28px;min-height:54px;cursor:pointer;text-decoration:none}
+.bouton:hover{background:#ffb65c}
+.sur{font-weight:600;color:#7d4a1c;margin-bottom:6px}
+
+.surface{font-family:Gloock,serif;font-size:clamp(64px,8vw,112px);line-height:.95;white-space:nowrap}
+.ligne{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px}
+.prix{font-size:30px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prix small,.exemple{font-size:var(--fs);font-weight:400;color:#5a5141}
+.demarche{background:#e9dcc0;border-radius:14px;padding:12px 14px;margin-top:14px}
+.demarche b{display:block}
+.mairie a{text-underline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer;margin-top:8px}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--vert2) calc(var(--f,.35)*100%),#d9c9a8 0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--vert);border:4px solid var(--creme);box-shadow:0 1px 6px #0006;margin-top:-11px}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#d9c9a8}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--vert)}
+.bornes{display:flex;justify-content:space-between;margin-top:-6px}
+
+#etapes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 12px}
+#etapes li{border-top:5px solid #dccba8;padding-top:8px;font-weight:600}
+#etapes li.fait{border-color:var(--vert2)}
+#etapes li.ici{border-color:var(--feu);color:#000}
+.note{border-left:4px solid var(--feu);padding-left:12px;margin-top:12px}
+.barre{height:8px;background:#dccba8;border-radius:8px;overflow:hidden;margin:14px 0}
+.barre i{display:block;height:100%;background:var(--vert2);transform-origin:left;transform:scaleX(1)}
+.choix{display:flex;gap:8px;border:0;margin:14px 0 10px}
+.choix label{flex:1;position:relative}
+.choix input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.choix span{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px solid var(--vert);border-radius:50px;font-weight:600;padding:0 10px;text-align:center}
+.choix input:checked+span{background:var(--vert);color:var(--creme)}
+.choix input:focus-visible+span{outline:3px solid var(--feu);outline-offset:3px}
+details{border-top:1px solid #c9b68f}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:58px;font-weight:600;font-size:calc(var(--fs) + 2px)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 30px/1 Gloock,serif;color:#8a5122}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 14px}
+dl{margin:14px 0 18px}
+dl div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #ffffff2e;padding:9px 0}
+dl dd{text-align:right;font-weight:600}
+.nuit .carte{background:var(--vert);color:var(--creme);border:1px solid #ffffff26}
+.nuit .exemple,.nuit .prix small{color:#cfd9cc}
+#merci{min-height:1.45em;margin-top:10px;font-weight:600;color:var(--feu)}
+footer{border-top:1px solid #ffffff2e;margin-top:8px;padding-top:12px;font-size:var(--fs);color:var(--creme);font-weight:500}
+
+header .puce{box-shadow:0 1px 10px #0000002e}
+h3{font:700 var(--fs)/1.3 Hanken,sans-serif;margin:18px 0 8px}
+.colis{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.colis li{border:2px solid currentColor;border-radius:12px;padding:8px 12px;font:400 calc(var(--fs) + 4px)/1.2 Gloock,serif}
+.fiche{margin:14px 0 0}
+.fiche div{border-color:#8b7c5c55}
+.geant{display:flex;align-items:baseline;gap:12px}
+.geant b{font-size:96px;line-height:.9;font-variant-numeric:tabular-nums}
+
+/* ---------- Mode vivant : la 3D derrière, les cartes devant ---------- */
+.vivant header{position:fixed;left:0;right:0;background:transparent;padding:16px 22px;pointer-events:none}
+.vivant header>*{pointer-events:auto}
+.vivant header .marque,.vivant nav{background:var(--vert);border-radius:50px;padding:9px 22px;min-height:48px;display:flex;align-items:center}
+.vivant nav{padding:0 24px}
+.vivant .puce{min-height:48px;align-items:center}
+.vivant body,.vivant{background:var(--vert)}
+.vivant #jardin{display:block;position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:0}
+.vivant .fixe{display:none}
+.vivant main>section{padding:0;max-width:none;position:relative}
+.vivant .panneau{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity .22s linear}
+.vivant section.ici .panneau{opacity:1}
+.vivant section:not(.ici) .carte *{pointer-events:none!important}
+.vivant .carte{position:absolute;margin:0;pointer-events:none;box-shadow:0 18px 60px #0a1a1440;max-width:none}
+.vivant section.ici .carte{pointer-events:auto}
+.vivant .s-taille .carte{left:28px;top:50%;transform:translateY(-44%);width:min(430px,34vw)}
+.vivant .s-eclate .carte{right:0;top:0;bottom:0;width:min(440px,34vw);border-radius:0;background:var(--vert);color:var(--creme);display:flex;flex-direction:column;justify-content:center;padding:84px 36px 24px;overflow:auto}
+.vivant .s-eclate .fiche div{border-color:#ffffff33}
+.vivant .s-livraison .carte{left:28px;right:28px;bottom:22px;display:grid;grid-template-columns:minmax(220px,.8fr) 1.6fr;column-gap:40px;align-items:start;padding:24px 34px}
+.vivant .s-livraison h2{grid-row:1/span 3}
+.vivant .s-livraison .carte>p,.vivant .s-livraison .carte>ol{grid-column:2}
+.vivant .s-livraison #etapes{margin:0 0 10px}
+.vivant .s-montage .carte{left:0;right:0;bottom:0;border-radius:0;background:var(--vert);color:var(--creme);display:flex;gap:48px;align-items:center;padding:18px 40px}
+.vivant .s-montage .geant{color:var(--feu)}
+.vivant .s-montage .geant b{font-size:clamp(150px,17vw,250px);line-height:.8;min-width:1.3em;text-align:right}
+.vivant .s-montage .geant span{color:var(--creme);font:400 34px/1.1 Gloock,serif;white-space:nowrap}
+.vivant .s-montage .recit{flex:1}
+.vivant .s-montage .barre{background:#ffffff2e}
+.vivant .s-montage .barre i{background:var(--feu)}
+.vivant .s-usages .carte{left:50%;bottom:22px;transform:translateX(-50%);width:min(760px,92vw);padding:20px 28px}
+.vivant .s-questions .carte{right:0;top:0;bottom:0;width:min(620px,46vw);border-radius:0;padding:104px 48px 40px;overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.vivant .s-nuit .carte{right:28px;top:50%;transform:translateY(-46%);width:min(480px,38vw);max-height:calc(100% - 100px);overflow:auto}
+.vivant .s-aube .carte{left:50%;bottom:26px;transform:translateX(-50%);width:max-content;max-width:94vw;display:flex;align-items:center;gap:22px;border-radius:60px;padding:12px 12px 12px 30px}
+.vivant .s-aube h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vivant #poignee{display:flex;position:fixed;left:0;top:0;width:68px;height:68px;margin:-34px;z-index:7;border-radius:50%;border:4px solid var(--creme);background:var(--feu);color:#1d1206;align-items:center;justify-content:center;cursor:ew-resize;touch-action:none;box-shadow:0 8px 28px #0007}
+.vivant #poignee b{position:absolute;top:74px;background:var(--vert);color:var(--creme);border-radius:40px;padding:6px 14px;white-space:nowrap;font-weight:600}
+.vivant.tire{cursor:ew-resize;user-select:none}
+.vivant .etiquette{display:block;position:fixed;left:0;top:0;z-index:6;background:var(--vert);color:var(--creme);border-radius:60px;padding:3px 20px 6px;font:400 30px/1.1 Gloock,serif;opacity:0;pointer-events:none}
+.vivant #traits{display:block;position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;fill:none}
+#traits path:first-child{stroke:var(--creme);stroke-width:5}
+#traits path:last-child{stroke:var(--vert);stroke-width:2}
+.film *{transition:none!important}
+.nu header,.nu .panneau,.nu #poignee{display:none!important}
+
+@media (max-width:819px){
+:root{--fs:16px}
+header{padding:8px 10px;gap:8px}
+.marque{font-size:18px}
+nav,.vivant nav{display:none}
+.puce{padding:4px 14px;display:grid;grid-template-columns:auto auto;column-gap:8px;row-gap:0;line-height:1.2;border-radius:24px;justify-content:end}
+.puce>span{display:contents}
+.puce>span>.exemple{grid-column:1/-1;text-align:right}
+.vivant header{padding:10px}
+.vivant header .marque{padding:8px 14px;min-height:44px}
+.vivant .puce{min-height:44px}
+.carte{padding:18px}
+.vivant .s-aube .carte,.vivant .s-taille .carte,.vivant .s-eclate .carte,.vivant .s-livraison .carte,.vivant .s-montage .carte,.vivant .s-usages .carte,.vivant .s-questions .carte,.vivant .s-nuit .carte{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-width:none;transform:none;padding:16px 18px;border-radius:20px;display:block;column-gap:0}
+.vivant .etiquette{font-size:24px;padding:3px 14px 6px}
+.vivant .s-eclate .carte{max-height:58%;overflow:auto}
+.vivant .s-eclate h2{font-size:23px}
+h3{margin:8px 0 5px}
+.colis{grid-template-columns:repeat(3,1fr);gap:5px}
+.colis li{font-size:16px;padding:5px 4px;text-align:center}
+.vivant .s-eclate .fiche{margin-top:8px}.vivant .s-eclate .fiche div{padding:3px 0}
+.vivant .s-livraison #etapes{margin:12px 0 10px}
+.vivant .s-montage .geant{position:absolute;left:0;bottom:calc(100% + 8px);background:var(--vert);border-radius:20px;padding:12px 16px 8px}
+.vivant .s-montage .geant b{font-size:84px;min-width:1.25em}
+.vivant .s-montage .geant span{font-size:20px}
+.vivant .s-montage .barre{margin:8px 0}
+.vivant .s-aube .carte{flex-direction:column;gap:10px;text-align:center;padding:14px}
+.vivant .s-aube .bouton{width:100%}
+h2{font-size:27px}
+.surface{font-size:58px}
+.prix{font-size:25px}
+.demarche{margin-top:8px;padding:9px 12px}
+.vivant .s-taille .court{display:none}
+input[type=range]{margin-top:2px;height:40px}
+.vivant .s-questions .carte{max-height:64%;overflow:auto}
+.vivant .s-nuit .carte{max-height:calc(100% - 200px);overflow:auto}
+summary{min-height:52px;font-size:17px}
+dl{margin:8px 0 10px}dl div{padding:5px 0}
+.nuit h2{font-size:25px}
+.vivant #poignee{width:60px;height:60px;margin:-30px}
+.vivant #poignee b{top:66px;padding:5px 11px;font-size:15px}
+.bouton{min-height:50px}
+}
+@media (max-width:370px){.marque{font-size:16px}.vivant header .marque{padding:8px 10px}}
+
+.champs{display:grid;grid-template-columns:1.7fr 1fr;gap:10px;margin:12px 0 8px}
+.champs label{font-size:15px;font-weight:600}
+.champs input{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 14px;border:0;border-radius:12px;background:var(--creme);color:#1d1206;font:500 16px Hanken,sans-serif}
+.accord{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;margin-bottom:8px;cursor:pointer}
+.accord input{width:22px;height:22px;flex:none;accent-color:var(--feu)}
+.champs input:focus-visible,.accord input:focus-visible{outline:3px solid var(--feu);outline-offset:2px}
+.vivant section .exemple.fiche{color:#d5dccb;margin-top:14px;line-height:1.45}
+
+@media (max-width:699px) and (max-height:720px){.vivant .s-nuit .carte{max-height:calc(100% - 215px);padding-block:12px}.vivant .s-nuit .carte h2{font-size:22px;margin-bottom:4px}.vivant .s-nuit .carte p{margin-block:4px}}
+.legal{margin-top:8px}.legal summary{cursor:pointer;min-height:32px;text-decoration:underline}.legal p{margin-top:6px}
+.puce .large{font-style:normal}@media(max-width:600px){.puce .large{display:none}}
+.legal summary::before,.legal summary::after{display:none!important}
+
+</style>
+</head>
+<body>
+<header>
+<a class="marque" href="#s0" data-aller="0">Le Fond du Jardin</a>
+<nav aria-label="Aller à"><a href="#s1" data-aller="1">Ma taille</a><a href="#s4" data-aller="4">Montage</a><a href="#s6" data-aller="6">Questions</a></nav>
+<a class="puce" href="#s1" data-aller="1" aria-label="Ma taille"><b data-v="m2">9 m²</b><span class="exemple"><i class="large">ouverture au </i>printemps</span></a>
+</header>
+<canvas id="jardin" aria-hidden="true"></canvas>
+<svg id="traits" aria-hidden="true"><path/><path/></svg>
+<span class="etiquette" data-n="toit" aria-hidden="true">toit</span><span class="etiquette" data-n="murs" aria-hidden="true">murs</span><span class="etiquette" data-n="plancher" aria-hidden="true">plancher</span>
+<div id="poignee" role="slider" tabindex="0" aria-label="Tirer le mur pour changer la surface" aria-valuemin="3" aria-valuemax="20" aria-valuenow="9" hidden><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h26M10 11l-6 6 6 6M24 11l6 6-6 6"/></svg><b aria-hidden="true">Tirez le mur</b></div>
+<main>
+<section class="s-aube" id="s0" aria-label="Accueil">
+<img class="fixe" src="img/aube.jpg" alt="Un abri en bois dans la brume du matin, fenêtre allumée" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><h1>Une pièce de plus, au fond du jardin.</h1><p>Abris en bois, à monter chez vous. Ouverture prévue au printemps 2027.</p><a class="bouton" href="#s1" data-aller="1">Choisir ma taille</a></div></div>
+</section>
+<section class="s-taille" id="s1" aria-label="Choisir la taille">
+<img class="fixe" src="img/taille.jpg" alt="L’abri en plein jour, avec un vélo, une table et deux chaises à l’échelle" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><p class="sur court">Tirez le mur, ou le curseur</p>
+<div class="ligne"><span class="surface" data-v="m2">9 m²</span><span class="prix"><small>prix sur demande</small></span></div>
+<p data-v="dims">4,11 m sur 2,19 m</p>
+<input id="curseur" type="range" min="3" max="20" step="0.5" value="9" aria-label="Surface au sol en mètres carrés">
+<div class="bornes"><span>3 m²</span><span>20 m²</span></div>
+<div class="demarche mairie" aria-live="polite"><b data-v="dem">Déclaration préalable</b><span data-v="dem2">De 5 à 20 m², en général.</span> À vérifier avec votre mairie (source : <a href="https://www.justice.fr" rel="nofollow noopener">justice.fr</a>).</div></div></div>
+</section>
+<section class="s-eclate" id="s2" aria-label="Toutes les pièces">
+<img class="fixe" src="img/eclate.jpg" alt="Toutes les pièces de l’abri séparées sur un fond bois clair" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><h2>Tout est là, pièce par pièce.</h2>
+<h3>Dans le colis</h3>
+<ul class="colis"><li>Murs</li><li>Plancher</li><li>Toit</li><li>Porte</li><li>Fenêtre</li><li>Visserie</li></ul>
+<p class="exemple fiche">Épaisseur du bois, délai et prix de la livraison&nbsp;: fiche technique publiée à l’ouverture.</p></div></div>
+</section>
+<section class="s-livraison" id="s3" aria-label="La livraison">
+<img class="fixe" src="img/livraison.jpg" alt="La palette sur un camion, en route vers le jardin" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><h2>De l’atelier à votre jardin.</h2>
+<ol id="etapes"><li class="ici">Commande</li><li>Atelier</li><li>Camion</li><li>Jardin</li></ol>
+<p data-liv="0">Vous choisissez la taille. Le prix exact et les conditions sont donnés avant de payer.</p>
+<p data-liv="1" hidden>Prévu : le fabricant prépare vos pièces et les range sur une palette.</p>
+<p data-liv="2" hidden>Prévu : la palette part par camion, expédiée par le fabricant.</p>
+<p data-liv="3" hidden>Elle est posée chez vous. Gardez une place libre et plate pour elle.</p>
+<p class="note">À vérifier avant de commander : le camion peut-il approcher ? Rue, portail, passage.</p></div></div>
+</section>
+<section class="s-montage" id="s4" aria-label="Le montage">
+<img class="fixe" src="img/montage.jpg" alt="L’abri remonté, planche après planche" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><p class="geant"><b class="grand" id="rang">17</b><span>rangs posés<br>sur 17</span></p>
+<div class="recit"><h2>Il monte rang par rang.</h2>
+<p id="etape-montage">Les finitions, et c’est chez vous</p>
+<div class="barre" aria-hidden="true"><i id="jauge"></i></div>
+<p>Prévoyez d’être deux, et un sol prêt avant le jour du montage.</p></div></div></div>
+</section>
+<section class="s-usages" id="s5" aria-label="Les usages">
+<img class="fixe" id="fixe-usage" src="img/usage-atelier.jpg" alt="L’intérieur de l’abri aménagé" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><h2>Qu’est-ce que vous en faites ?</h2>
+<fieldset class="choix" aria-label="Choisir un usage">
+<label><input type="radio" name="usage" value="atelier" checked><span>Atelier</span></label>
+<label><input type="radio" name="usage" value="bureau"><span>Bureau</span></label>
+<label><input type="radio" name="usage" value="rangement"><span>Rangement</span></label></fieldset>
+<p data-usage="atelier">Un établi, les outils au mur, et la sciure reste dehors.</p>
+<p data-usage="bureau" hidden>Une table face au mur, une lampe, et la porte qui se ferme.</p>
+<p data-usage="rangement" hidden>Des étagères, le vélo et les outils de jardin au sec.</p>
+<p class="exemple">Aménagement montré pour l’idée, non fourni.</p></div></div>
+</section>
+<section class="s-questions" id="s6" aria-label="Questions franches">
+<img class="fixe" src="img/questions.jpg" alt="L’abri en fin de journée" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><h2 style="margin-bottom:14px">Les questions franches.</h2>
+<details open><summary>Faut-il prévenir la mairie ?</summary><p>En général : rien jusqu’à 5 m², une déclaration préalable de 5 à 20 m², un permis au-delà. Des règles locales peuvent changer cela : demandez à votre mairie. Source : justice.fr.</p></details>
+<details><summary>Sur quel sol le poser ?</summary><p>Un sol plat, stable, où l’eau ne reste pas : une dalle, des dalles sur gravier ou des plots.</p></details>
+<details><summary>Comment préparer le sol ?</summary><p>Vérifiez le niveau dans les deux sens et les deux diagonales, qui doivent être égales. Le bois ne doit pas toucher la terre : une bande étanche sous les premières poutres le garde au sec.</p></details>
+<details><summary>Le bois bouge-t-il ?</summary><p>Oui, il gonfle et se resserre avec l’humidité, c’est normal. Rien ne doit bloquer les murs : une étagère vissée sur plusieurs planches les empêche de glisser. Protégez le bois avec un produit pour l’extérieur, puis surveillez-le chaque année.</p></details>
+<details><summary>Comment arrive-t-il ?</summary><p>En pièces, à plat sur une palette. Prévu : expédié par le fabricant. Vérifiez que le camion peut approcher. Le mode de dépose et le délai seront écrits avant la commande.</p></details>
+<details><summary>Et si je change d’avis ?</summary><p>Pour un achat en ligne, vous avez en principe 14 jours pour changer d’avis. Les frais de retour et le cas d’une fabrication sur mesure seront précisés avant l’ouverture.</p></details></div></div>
+</section>
+<section class="s-nuit nuit" id="s7" aria-label="Votre abri">
+<img class="fixe" src="img/nuit.jpg" alt="L’abri la nuit, fenêtre allumée" loading="lazy" width="1600" height="1000">
+<div class="panneau"><div class="carte"><h2>Le vôtre vous attend.</h2>
+<dl><div><dt>Surface</dt><dd data-v="m2">9 m²</dd></div><div><dt>Au sol</dt><dd data-v="dims">4,11 m sur 2,19 m</dd></div><div><dt>Mairie, en général</dt><dd data-v="dem">Déclaration préalable</dd></div><div><dt>Ouverture</dt><dd>Printemps 2027</dd></div></dl>
+<form id="devis" novalidate><div class="champs"><label>Code postal<input type="text" name="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required></label></div>
+<button class="bouton" id="recevoir" type="submit">Demander un prix</button></form>
+<p id="merci" role="status"></p>
+<footer>Boutique pas encore ouverte, aucune vente pour l’instant. Images de principe.
+<details class="legal"><summary>Mentions légales</summary><p>Le Fond du Jardin est un nom provisoire d’AXEM IA, SAS, SIREN 109 884 619, 3 rue Françoise Dolto, 75013 Paris. Directeur de la publication : Alexis Zeitoun, président. Contact : clement@axem-ia.fr. Hébergement : GitHub, Inc., github.com. Ce site ne pose pas de traceur et ne garde aucune donnée. Votre demande part de votre propre messagerie.</p></details></footer></div></div>
+</section>
+</main>
+<script src="js/three-global.js"></script>
+<script>
+(()=>{'use strict';
+/* Matières peintes par programme : bois, bois de bout, couverture, herbe, sol, lointains. */
+
+const T3 = window.THREE;
+let graine = 7;
+const alea = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
+const entre = (a, b) => a + alea() * (b - a);
+const lisse = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+const mel = (a, b, t) => a + (b - a) * t;
+const borne = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
+
+function toile(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d', { willReadFrequently: true }); return c; }
+function texture(c, srgb, repet) {
+  const t = new T3.CanvasTexture(c);
+  if (srgb) t.colorSpace = T3.SRGBColorSpace;
+  if (repet) t.wrapS = t.wrapT = T3.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+function bruit2(w, h) {           /* bruit périodique lissé */
+  const v = new Float32Array(w * h); for (let i = 0; i < v.length; i++) v[i] = alea();
+  return (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y), fx = lisse(x - xi), fy = lisse(y - yi);
+    const x0 = ((xi % w) + w) % w, x1 = (x0 + 1) % w, y0 = ((yi % h) + h) % h, y1 = (y0 + 1) % h;
+    return mel(mel(v[y0 * w + x0], v[y0 * w + x1], fx), mel(v[y1 * w + x0], v[y1 * w + x1], fx), fy);
+  };
+}
+function normales(hauteur, w, h, force) {
+  const c = toile(w, h), g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    const dx = (hauteur[y * w + (x + 1) % w] - hauteur[y * w + (x + w - 1) % w]) * force;
+    const dy = (hauteur[((y + 1) % h) * w + x] - hauteur[((y + h - 1) % h) * w + x]) * force;
+    const n = 1 / Math.hypot(dx, dy, 1);
+    d[i * 4] = (-dx * n * .5 + .5) * 255; d[i * 4 + 1] = (dy * n * .5 + .5) * 255; d[i * 4 + 2] = (n * .5 + .5) * 255; d[i * 4 + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); return c;
+}
+
+/* Atlas de 8 planches, fil du bois horizontal, raccord en longueur. */
+const BANDES = 8;
+function bois() {
+  graine = 11;
+  const W = 1536, H = 1024, hb = H / BANDES;
+  const col = toile(W, H), rug = toile(W, H), gc = col.getContext('2d'), gr = rug.getContext('2d');
+  const ic = gc.createImageData(W, H), ir = gr.createImageData(W, H), haut = new Float32Array(W * H);
+  const n1 = bruit2(64, 64), n2 = bruit2(512, 512);
+  const teintes = [[191,152,110],[179,138,98],[201,165,122],[168,128,91],[193,157,116],[182,145,106],[205,171,130],[174,133,94]];
+  for (let b = 0; b < BANDES; b++) {
+    const base = teintes[b], p1 = entre(0, 6.28), p2 = entre(0, 6.28), a1 = entre(6, 20), a2 = entre(2, 7);
+    const freq = entre(.058, .1), dec = entre(0, 200);
+    const noeuds = [], nb = alea() < .2 ? 0 : 1 + (alea() * 2 | 0);
+    for (let k = 0; k < nb; k++) noeuds.push({ x: entre(0, W), y: entre(30, hb - 30), r: entre(7, 15) });
+    for (let y = 0; y < hb; y++) for (let x = 0; x < W; x++) {
+      const u = x / W * 6.2832;
+      let yy = y + a1 * Math.sin(u + p1) + a2 * Math.sin(3 * u + p2) + (n1(x / 64, (y + dec) / 16) - .5) * 9;
+      let nd = 0, anneau = 0;
+      for (const k of noeuds) {
+        let dx = x - k.x; if (dx > W / 2) dx -= W; if (dx < -W / 2) dx += W;
+        const dy = y - k.y, d2 = (dx / 2.1) * (dx / 2.1) + dy * dy;
+        yy -= (dy > 0 ? 1 : -1) * k.r * 1.5 * Math.exp(-d2 / (k.r * k.r * 5)) * Math.min(1, Math.abs(dy) / k.r);
+        const d = Math.sqrt(d2) + (n2(x / 5, y / 5) - .5) * 4;
+        if (d < k.r * 1.7) { const t = borne((k.r - d) / 3); if (t > nd) { nd = t; anneau = .5 + .5 * Math.sin(d * 1.35); } nd = Math.max(nd, .35 * borne(1 - Math.abs(d - k.r * 1.25) / 3)); }
+      }
+      let f = (yy + dec) * freq; f -= Math.floor(f);
+      const fil = Math.pow(f, 4) * (1 - lisse((f - .9) / .1));      /* bois d'été */
+      const fin = n2(x / 14, y / 1.6) - .5, grain = n2(x / 2, y / 1.3) - .5;
+      const nuage = n1(x / 210, (y + b * 90) / 55) - .5;
+      let r = base[0], v = base[1], bl = base[2];
+      const bord = Math.min(y, hb - 1 - y) / hb;
+      const s = (1 + nuage * .2 + fin * .13 + grain * .08) * (.66 + .34 * lisse((bord - .04) / .2));
+      r *= s; v *= s; bl *= s;
+      r = mel(r, 128, fil * .72); v = mel(v, 76, fil * .72); bl = mel(bl, 40, fil * .72);
+      if (nd > 0) { const t = borne(nd * 1.1); r = mel(r, 82 + anneau * 34, t); v = mel(v, 45 + anneau * 24, t); bl = mel(bl, 24 + anneau * 12, t); }
+      const i = (b * hb + y) * W + x, j = i * 4;
+      { const gris = r * .3 + v * .59 + bl * .11; r = mel(r, gris, .24); v = mel(v, gris, .24); bl = mel(bl, gris, .24); }
+      ic.data[j] = r; ic.data[j + 1] = v; ic.data[j + 2] = bl; ic.data[j + 3] = 255;
+      const ru = borne(.74 - fil * .2 + fin * .25 - nd * .15) * 255;
+      ir.data[j] = ir.data[j + 1] = ir.data[j + 2] = ru; ir.data[j + 3] = 255;
+      haut[i] = fil * .55 + fin * .35 + grain * .2 - nd * .3;
+    }
+  }
+  gc.putImageData(ic, 0, 0); gr.putImageData(ir, 0, 0);
+  return { map: texture(col, true, true), rough: texture(rug, false, true), normal: texture(normales(haut, W, H, 2.2), false, true) };
+}
+
+/* Bois de bout : cernes. */
+function boisDeBout() {
+  graine = 23;
+  const S = 256, c = toile(S, S), g = c.getContext('2d'), img = g.createImageData(S, S), n = bruit2(64, 64);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const d = Math.hypot(x - S * .5, y - S * 1.25) + (n(x / 18, y / 18) - .5) * 16;
+    let f = d / 17; f -= Math.floor(f);
+    const a = Math.pow(f, 3), gr = (n(x / 2, y / 2) - .5) * .18, j = (y * S + x) * 4;
+    img.data[j] = mel(178, 100, a) * (1 + gr); img.data[j + 1] = mel(128, 62, a) * (1 + gr); img.data[j + 2] = mel(80, 34, a) * (1 + gr); img.data[j + 3] = 255;
+  }
+  g.putImageData(img, 0, 0); return texture(c, true, true);
+}
+
+/* Couverture : granulés sombres. */
+function couverture() {
+  graine = 31;
+  const S = 512, c = toile(S, S), g = c.getContext('2d'), img = g.createImageData(S, S), haut = new Float32Array(S * S);
+  const n = bruit2(64, 64), n3 = bruit2(256, 256);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = y * S + x, gr = n3(x / 2, y / 2), gr2 = alea(), m = n(x / 40, y / 40);
+    const s = .72 + gr * .5 + (gr2 - .5) * .35 + (m - .5) * .25;
+    img.data[i * 4] = 70 * s; img.data[i * 4 + 1] = 84 * s; img.data[i * 4 + 2] = 76 * s; img.data[i * 4 + 3] = 255; haut[i] = gr + gr2 * .5;
+  }
+  g.putImageData(img, 0, 0);
+  return { map: texture(c, true, true), normal: texture(normales(haut, S, S, 1.3), false, true) };
+}
+
+/* Sol du jardin : herbe rase et terre, vu de loin. */
+function sol() {
+  graine = 41;
+  const S = 1024, c = toile(S, S), g = c.getContext('2d');
+  g.fillStyle = '#56672f'; g.fillRect(0, 0, S, S);
+  const tons = ['#5d6e33', '#47572a', '#6a7a3a', '#3c4a24', '#758340', '#5a5230', '#8a8a4e'];
+  for (let i = 0; i < 14000; i++) {
+    const x = alea() * S, y = alea() * S, a = entre(0, 6.28), l = entre(3, 11);
+    g.strokeStyle = tons[alea() * tons.length | 0]; g.globalAlpha = entre(.18, .42); g.lineWidth = entre(1, 2.6);
+    for (const dx of [0, x < 12 ? S : x > S - 12 ? -S : 0]) for (const dy of [0, y < 12 ? S : y > S - 12 ? -S : 0]) {
+      g.beginPath(); g.moveTo(x + dx, y + dy); g.lineTo(x + dx + Math.cos(a) * l, y + dy + Math.sin(a) * l); g.stroke();
+    }
+  }
+  g.globalAlpha = 1; return texture(c, true, true);
+}
+
+/* Sol clair de l'atelier : grandes lames pâles. */
+function solClair(b) {
+  graine = 43;
+  const S = 1024, c = toile(S, S), g = c.getContext('2d'), src = b.map.image;
+  const n = 8, h = S / n;
+  for (let i = 0; i < n; i++) { const dx = entre(0, S); for (const x of [dx - S, dx]) g.drawImage(src, 0, (i % BANDES) * 128, src.width, 128, x, i * h, S, h); g.fillStyle = 'rgba(70,45,20,.22)'; g.fillRect(0, i * h, S, 2); g.fillRect(dx, i * h, 2, h); }
+  g.fillStyle = 'rgba(246,234,210,.66)'; g.fillRect(0, 0, S, S);
+  return texture(c, true, true);
+}
+
+function tache(taille, stops) {
+  const c = toile(taille, taille), g = c.getContext('2d'), r = g.createRadialGradient(taille / 2, taille / 2, 0, taille / 2, taille / 2, taille / 2);
+  for (const [o, col] of stops) r.addColorStop(o, col);
+  g.fillStyle = r; g.fillRect(0, 0, taille, taille); return texture(c, true, false);
+}
+function ombreDouce() {
+  const c = toile(256, 256), g = c.getContext('2d');
+  g.fillStyle = '#000';
+  g.filter = 'blur(30px)'; g.globalAlpha = .75; g.fillRect(56, 56, 144, 144);
+  g.filter = 'blur(9px)'; g.globalAlpha = .7; g.fillRect(78, 78, 100, 100);
+  return texture(c, false, false);
+}
+
+
+/* L'abri : vraies pièces séparées, fusionnées à chaque image en quelques maillages. */
+const RANG = .118, EP = .068, NRANGS = 17, HMUR = NRANGS * RANG, BASE = .085;
+
+const largeurDe = s => 1.75 + (s - 3) / 17 * 1.25;      /* profondeur */
+const longueurDe = s => s / largeurDe(s);
+const prixDe = s => Math.round((1500 + (s - 3) * 4900 / 17) / 50) * 50;
+
+/* Boîte aux arêtes adoucies : positions, normales, uv. Renvoie faces longues et bouts. */
+function boiteDouce(sx, sy, sz, r) {
+  const a = sx / 2, b = sy / 2, c = sz / 2; r = Math.min(r, a * .45, b * .45, c * .45);
+  const tris = [];
+  const P = (ix, iy, iz, axe) => {
+    const p = [ix * (axe === 0 ? a : a - r), iy * (axe === 1 ? b : b - r), iz * (axe === 2 ? c : c - r)];
+    const n = [0, 0, 0]; n[axe] = [ix, iy, iz][axe]; return { p, n, axe };
+  };
+  const tri = (u, v, w) => {
+    const e1 = [v.p[0] - u.p[0], v.p[1] - u.p[1], v.p[2] - u.p[2]], e2 = [w.p[0] - u.p[0], w.p[1] - u.p[1], w.p[2] - u.p[2]];
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const s = n[0] * (u.p[0] + v.p[0] + w.p[0]) + n[1] * (u.p[1] + v.p[1] + w.p[1]) + n[2] * (u.p[2] + v.p[2] + w.p[2]);
+    tris.push(s >= 0 ? [u, v, w] : [u, w, v]);
+  };
+  const quad = (p, q, s, t) => { tri(p, q, s); tri(p, s, t); };
+  for (const s of [-1, 1]) {
+    quad(P(s, -1, -1, 0), P(s, 1, -1, 0), P(s, 1, 1, 0), P(s, -1, 1, 0));
+    quad(P(-1, s, -1, 1), P(1, s, -1, 1), P(1, s, 1, 1), P(-1, s, 1, 1));
+    quad(P(-1, -1, s, 2), P(1, -1, s, 2), P(1, 1, s, 2), P(-1, 1, s, 2));
+  }
+  for (const i of [-1, 1]) for (const j of [-1, 1]) {
+    quad(P(i, j, -1, 0), P(i, j, 1, 0), P(i, j, 1, 1), P(i, j, -1, 1));
+    quad(P(i, -1, j, 0), P(i, 1, j, 0), P(i, 1, j, 2), P(i, -1, j, 2));
+    quad(P(-1, i, j, 1), P(1, i, j, 1), P(1, i, j, 2), P(-1, i, j, 2));
+  }
+  for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) tri(P(i, j, k, 0), P(i, j, k, 1), P(i, j, k, 2));
+  return tris;
+}
+
+/* Une partie de pièce : matière + tableaux locaux. opt : bande, u, effile [bas, haut], teinte */
+function partie(mat, dims, centre, opt = {}) {
+  const [sx, sy, sz] = dims, r = opt.r ?? .007;
+  const tris = boiteDouce(sx, sy, sz, r);
+  const sorties = {};
+  const bande = opt.bande ?? (alea() * BANDES | 0), du = alea() * 3;
+  const bout = mat === 'bois';
+  for (const t of tris) {
+    const estBout = bout && t[0].axe === 0 && t[1].axe === 0 && t[2].axe === 0;
+    const nom = estBout ? 'bout' : mat;
+    const o = sorties[nom] || (sorties[nom] = { pos: [], nor: [], uv: [] });
+    let ax = 0; const nx = Math.abs(t[0].n[0] + t[1].n[0] + t[2].n[0]), ny = Math.abs(t[0].n[1] + t[1].n[1] + t[2].n[1]), nz = Math.abs(t[0].n[2] + t[1].n[2] + t[2].n[2]);
+    ax = nx > ny && nx > nz ? 0 : ny > nz ? 1 : 2;
+    for (const v of t) {
+      let [x, y, z] = v.p;
+      if (opt.effile) { const k = y / sy + .5; x *= (opt.effile[0] + (opt.effile[1] - opt.effile[0]) * k) / sx; }
+      o.pos.push(x + centre[0], y + centre[1], z + centre[2]);
+      o.nor.push(...v.n);
+      if (nom === 'bois') {
+        const travers = ax === 1 ? v.p[2] / Math.max(sz, .11) : v.p[1] / Math.max(sy, .11);
+        o.uv.push(v.p[0] / 2.4 + du, 1 - (bande + .5 - travers * .9) / BANDES);
+      } else if (nom === 'bout') o.uv.push(v.p[2] / .2 + .5 + du, v.p[1] / .2 + .3);
+      else if (nom === 'creme' || nom === 'metal') o.uv.push(0, 0);
+      else o.uv.push((v.p[0] + centre[0]) / .5 + du, (v.p[2] + v.p[1]) / .5);
+    }
+  }
+  return sorties;
+}
+
+/* Construit la liste des pièces d'un abri de s m². */
+function construire(s) {
+  graine = 97;
+  const D = largeurDe(s), L = s / D, x0 = -L / 2, x1 = L / 2, z1 = D / 2;
+  const pieces = [];
+  const piece = (cat, ordre, pos, parties, extra = {}) => {
+    const q = new T3.Quaternion(); if (extra.rot) q.setFromEuler(new T3.Euler(...extra.rot));
+    const p = { cat, ordre, pos: new T3.Vector3(...pos), q, parties, porte: extra.porte, teinte: extra.teinte ?? entre(.86, 1.1), n: pieces.length };
+    pieces.push(p); return p;
+  };
+  const ajoute = (...liste) => { const o = {}; for (const l of liste) for (const k in l) { o[k] = o[k] || { pos: [], nor: [], uv: [] }; o[k].pos.push(...l[k].pos); o[k].nor.push(...l[k].nor); o[k].uv.push(...l[k].uv); } return o; };
+  const sim = (cat, ordre, dims, pos, extra = {}) => piece(cat, ordre, pos, partie(extra.mat || 'bois', dims, [0, 0, 0], extra), extra);
+
+  /* Lambourdes et plancher */
+  for (const z of [-z1 + .07, 0, z1 - .07]) sim('plancher', .0 + Math.abs(z) * .004, [L + .06, .06, .075], [0, .032, z], { teinte: .55 });
+  const nl = Math.max(4, Math.round(L / .122)), pl = L / nl;
+  for (let i = 0; i < nl; i++) sim('plancher', .02 + i / nl * .08, [D - .02, .024, pl - .004], [x0 + pl * (i + .5), BASE - .012, 0], { rot: [0, Math.PI / 2, 0], teinte: entre(.9, 1.08), r: .004 });
+
+  /* Ouvertures de la façade */
+  const lp = .86, hPorte = 16 * RANG;
+  const xp = L < 2.7 ? (L < 2.15 ? 0 : -L / 2 + .68) : -L / 2 + Math.max(.78, L * .24);
+  const fen = [];
+  if (L >= 2.7) fen.push({ x: Math.min(L / 2 - .75, xp + 1.45), l: .92, mur: 'face' });
+  if (L >= 5.3) fen[0] = { x: xp + 1.5, l: 1.05, mur: 'face' }, fen.push({ x: L / 2 - .95, l: 1.05, mur: 'face' });
+  if (L < 2.7) fen.push({ x: 0, l: .7, mur: 'droite' });
+  else fen.push({ x: 0, l: .8, mur: 'gauche' });
+  const r0 = 8, r1 = 14;                     /* rangs de fenêtre */
+
+  const teinteMur = (y) => borne(.8 + lisse(y / .5) * .24, 0, 1.04) * (1 - .14 * lisse((y - (HMUR - .28)) / .28)) * entre(.92, 1.08);
+  const ordreMur = (i) => .12 + (i / NRANGS) * .4;
+  const troncons = (a, b, trous) => {
+    let segs = [[a, b]];
+    for (const [t0, t1] of trous) segs = segs.flatMap(([u, v]) => t1 <= u || t0 >= v ? [[u, v]] : [[u, Math.min(t0, v)], [Math.max(t1, u), v]].filter(([m, n]) => n - m > .02));
+    return segs;
+  };
+  /* Façade et arrière */
+  for (let i = 0; i < NRANGS; i++) {
+    const y = BASE + (i + .5) * RANG;
+    for (const face of [1, -1]) {
+      const trous = [];
+      if (face === 1) {
+        if ((i + .5) * RANG < hPorte) trous.push([xp - lp / 2, xp + lp / 2]);
+        if (i >= r0 && i < r1) for (const f of fen) if (f.mur === 'face') trous.push([f.x - f.l / 2, f.x + f.l / 2]);
+      }
+      let k = 0;
+      for (const [u, v] of troncons(x0 - .12, x1 + .12, trous))
+        sim('murs', ordreMur(i) + (face > 0 ? .006 : 0) + k++ * .002, [v - u, RANG - .006, EP], [(u + v) / 2, y, face * z1], { teinte: teinteMur(y), r: .013 });
+    }
+    /* Côtés, décalés d'un demi rang : les croisements d'angle */
+  }
+  for (let i = 0; i <= NRANGS; i++) {
+    const h = i === 0 || i === NRANGS ? RANG / 2 : RANG, y = BASE + (i === 0 ? RANG / 4 : i === NRANGS ? HMUR - RANG / 4 : i * RANG);
+    for (const cote of [1, -1]) {
+      const trous = [];
+      const f = fen.find(f => f.mur === (cote > 0 ? 'droite' : 'gauche'));
+      if (f && i > r0 && i <= r1) trous.push([f.x - f.l / 2, f.x + f.l / 2]);
+      let k = 0;
+      for (const [u, v] of troncons(-z1 - .12, z1 + .12, trous))
+        sim('murs', ordreMur(i - .5) + k++ * .002, [v - u, h - .006, EP], [cote * (L / 2), y, (u + v) / 2], { rot: [0, Math.PI / 2, 0], teinte: teinteMur(y), r: .013 });
+    }
+  }
+
+  /* Porte vitrée (charnière à gauche) */
+  const zf = z1 + .012, charniere = { x: xp - lp / 2 + .04, z: zf };
+  const cadre = (cat, ordre, cx, cy, l, h, m, z, mat, extra = {}) => {
+    sim(cat, ordre, [h, m, .085], [cx - l / 2 - m / 2 + .001, cy, z], { ...extra, mat, rot: [0, 0, Math.PI / 2] });
+    sim(cat, ordre + .003, [h, m, .085], [cx + l / 2 + m / 2 - .001, cy, z], { ...extra, mat, rot: [0, 0, Math.PI / 2] });
+    sim(cat, ordre + .006, [l + m * 2, m, .1], [cx, cy + h / 2 + m / 2 - .001, z + .004], { ...extra, mat });
+  };
+  cadre('baies', .53, xp, BASE + hPorte / 2, lp - .09, hPorte - .04, .055, zf, 'creme');
+  sim('baies', .545, [lp + .06, .04, .13], [xp, BASE + .012, zf + .01], { mat: 'bois', teinte: .62 });
+  {
+    const w = lp - .1, h = hPorte - .09, cy = BASE + .03 + h / 2, mont = .095;
+    const pc = { porte: charniere };
+    const sous = (dims, cx, y, mat, extra = {}) => sim('baies', .56, dims, [cx, y, zf], { ...pc, mat, ...extra });
+    sous([h, mont, .042], xp - w / 2 + mont / 2, cy, 'bois', { rot: [0, 0, Math.PI / 2], teinte: .9 });
+    sous([h, mont, .042], xp + w / 2 - mont / 2, cy, 'bois', { rot: [0, 0, Math.PI / 2], teinte: .9 });
+    sous([w - 2 * mont, .11, .042], xp, cy + h / 2 - .055, 'bois', { teinte: .93 });
+    sous([w - 2 * mont, .13, .042], xp, cy - h / 2 + .065, 'bois', { teinte: .93 });
+    sous([w - 2 * mont, .09, .042], xp, cy - h / 2 + .78, 'bois', { teinte: .93 });
+    const nb = 5, lb = (w - 2 * mont) / nb;
+    for (let i = 0; i < nb; i++) sim('baies', .562 + i * .001, [.62, lb - .004, .024], [xp - w / 2 + mont + lb * (i + .5), cy - h / 2 + .44, zf - .006], { ...pc, rot: [0, 0, Math.PI / 2], r: .004, teinte: entre(.86, 1) });
+    const vh = h - .83 - .11, vy = cy - h / 2 + .83 + vh / 2;
+    sim('baies', .57, [w - 2 * mont, vh, .006], [xp, vy, zf - .004], { ...pc, mat: 'verre', r: .001 });
+    sim('baies', .575, [vh, .022, .03], [xp, vy, zf + .004], { ...pc, mat: 'bois', rot: [0, 0, Math.PI / 2], teinte: .93 });
+    sim('baies', .575, [w - 2 * mont, .022, .03], [xp, vy, zf + .004], { ...pc, mat: 'bois', teinte: .93 });
+    sim('baies', .58, [.03, .13, .045], [xp + w / 2 - mont / 2, BASE + 1.02, zf + .035], { ...pc, mat: 'metal' });
+  }
+  /* Fenêtres */
+  const hf = (r1 - r0) * RANG, yf = BASE + r0 * RANG + hf / 2;
+  for (const f of fen) {
+    const face = f.mur === 'face', sens = f.mur === 'gauche' ? -1 : 1;
+    const place = (dx, y, dz) => face ? [f.x + dx, y, z1 + dz] : [sens * (L / 2 + dz), y, f.x - sens * dx];
+    const rot = face ? [0, 0, 0] : [0, sens * Math.PI / 2, 0], rotV = face ? [0, 0, Math.PI / 2] : [0, sens * Math.PI / 2, Math.PI / 2];
+    const l = f.l - .09, h = hf - .07, m = .06;
+    sim('baies', .6, [h + m * 2, m, .1], place(-l / 2 - m / 2, yf, .01), { mat: 'creme', rot: rotV });
+    sim('baies', .603, [h + m * 2, m, .1], place(l / 2 + m / 2, yf, .01), { mat: 'creme', rot: rotV });
+    sim('baies', .606, [l, m, .1], place(0, yf + h / 2 + m / 2, .012), { mat: 'creme', rot });
+    sim('baies', .598, [l + m * 3, m * .85, .15], place(0, yf - h / 2 - m / 2, .035), { mat: 'creme', rot });
+    sim('baies', .61, [h, .03, .045], place(0, yf, .006), { mat: 'creme', rot: rotV });
+    sim('baies', .612, [l, .03, .045], place(0, yf + h * .04, .006), { mat: 'creme', rot });
+    sim('baies', .615, [l, h, .006], place(0, yf, -.012), { mat: 'verre', rot, r: .001 });
+  }
+
+  /* Pignons */
+  const montee = D * .25, yh = BASE + HMUR;
+  const rg = Math.max(3, Math.round(montee / RANG)), hg = montee / rg;
+  for (let i = 0; i < rg; i++) for (const cote of [1, -1]) {
+    const bas = D * (1 - i / rg) + .02, haut = D * (1 - (i + 1) / rg) + .02;
+    sim('pignons', .63 + i * .012, [bas, hg - .004, EP], [cote * L / 2, yh + (i + .5) * hg, 0], { rot: [0, Math.PI / 2, 0], effile: [bas, haut], r: .009 });
+  }
+
+  /* Toit : pannes, voliges, couverture, rives */
+  const pente = Math.atan2(montee, D / 2), deb = .22, debx = .24;
+  const lr = (D / 2 + deb) / Math.cos(pente), yfa = yh + montee + .035;
+  const surPente = (cote, d, h) => [yfa - Math.sin(pente) * d + Math.cos(pente) * h, cote * (Math.cos(pente) * d + Math.sin(pente) * h)];
+  for (const [z, y] of [[0, yh + montee - .02], [z1 * .5, yh + montee * .5 - .04], [-z1 * .5, yh + montee * .5 - .04]])
+    sim('toit', .7, [L + debx * 2, .085, .06], [0, y, z], { teinte: .72 });
+  const nv = Math.ceil(lr / .135), lv = lr / nv;
+  for (const cote of [1, -1]) for (let i = 0; i < nv; i++) {
+    const [y, z] = surPente(cote, (i + .5) * lv, 0);
+    sim('toit', .73 + (1 - i / nv) * .08, [L + debx * 2, .022, lv - .004], [0, y, z], { rot: [cote * pente, 0, 0], r: .004, teinte: entre(.78, 1) });
+  }
+  const nc = Math.ceil(lr / .16), lc = (lr + .03) / nc;
+  for (const cote of [1, -1]) for (let i = 0; i < nc; i++) {
+    const haut = nc - 1 - i;                                /* pose du bas vers le haut */
+    const d = (haut + .5) * lc + .012, total = L + debx * 2 + .03;
+    let x = -total / 2, k = 0;
+    while (x < total / 2 - .01) {
+      let l = k === 0 && i % 2 ? .17 : .335; l = Math.min(l, total / 2 - x); if (total / 2 - x - l < .06) l = total / 2 - x;
+      const [y, z] = surPente(cote, d, .024 + entre(0, .002));
+      sim('couverture', .83 + i / nc * .13 + k * .0004, [l - .009, .013, lc + .035], [x + l / 2, y, z], { mat: 'toit', rot: [cote * (pente - .06), 0, 0], r: .003, teinte: entre(.78, 1.2) });
+      x += l; k++;
+    }
+  }
+  /* rives en pente */
+  for (const cote of [1, -1]) for (const xs of [-1, 1]) {
+    const [y, z] = surPente(cote, lr / 2, .004);
+    const p = sim('toit', .965, [lr + .02, .1, .03], [xs * (L / 2 + debx + .016), y - .022, z], { mat: 'creme' });
+    p.q.setFromUnitVectors(new T3.Vector3(1, 0, 0), new T3.Vector3(0, -Math.sin(pente), cote * Math.cos(pente)));
+  }
+  for (const cote of [1, -1]) {
+    const [y, z] = surPente(cote, lr, -.012);
+    sim('toit', .97, [L + debx * 2 + .03, .085, .028], [0, y - .02, z + cote * .004], { mat: 'creme' });
+    const [y2, z2] = surPente(cote, .055, .045);
+    sim('toit', .99, [L + debx * 2 + .07, .014, .13], [0, y2, z2], { rot: [cote * pente, 0, 0], mat: 'metal' });
+  }
+
+  const faite = yfa + .06;
+  return { s, L, D, pieces, xp, fen, charniere, faite, demiL: L / 2 + debx + .04, demiD: D / 2 + deb + .02 };
+}
+
+/* Palette : rangement à plat, par famille (plancher en bas, toit en haut). */
+function rangerPalette(A) {
+  const rang = { plancher: 0, murs: 1, pignons: 2, baies: 3, toit: 4, couverture: 5 };
+  const liste = A.pieces.map(p => {
+    const b = new T3.Box3();
+    for (const k in p.parties) { const a = p.parties[k].pos; for (let i = 0; i < a.length; i += 3) b.expandByPoint(new T3.Vector3(a[i], a[i + 1], a[i + 2])); }
+    const t = b.getSize(new T3.Vector3());
+    const axes = [['x', t.x], ['y', t.y], ['z', t.z]].sort((a, b) => b[1] - a[1]);
+    return { p, long: axes[0][1], large: axes[1][1], mince: axes[2][1], axes: axes.map(a => a[0]) };
+  }).sort((a, b) => rang[a.p.cat] - rang[b.p.cat] || b.long - a.long);
+  const V = { x: new T3.Vector3(1, 0, 0), y: new T3.Vector3(0, 1, 0), z: new T3.Vector3(0, 0, 1) };
+  const LP = Math.max(1.9, ...liste.map(e => e.long)) + .04, lP = 1.15;
+  let x = 0, z = 0, y = .17, epais = 0, largeur = 0, cat = null;
+  const bandes = {};
+  for (const e of liste) {
+    const change = cat !== null && e.p.cat !== cat;
+    if (change || x + e.long > LP) { z += largeur + .006; x = 0; largeur = 0; }
+    if (change || z + e.large > lP) { y += epais + (change ? .025 : .003); z = 0; x = 0; epais = 0; largeur = 0; }
+    cat = e.p.cat;
+    const long = V[e.axes[0]].clone(), mince = V[e.axes[2]].clone(), m = new T3.Matrix4();
+    const troisieme = long.clone().cross(mince);
+    m.makeBasis(long, mince, troisieme).transpose();
+    e.p.qPal = new T3.Quaternion().setFromRotationMatrix(m);
+    e.p.posPal = new T3.Vector3(-LP / 2 + x + e.long / 2, y + e.mince / 2, -lP / 2 + z + e.large / 2);
+    x += e.long + .006; largeur = Math.max(largeur, e.large); epais = Math.max(epais, e.mince);
+    const k = e.p.cat; bandes[k] = bandes[k] || [y, y]; bandes[k][1] = y + e.mince;
+  }
+  A.pal = { L: LP, l: lP, h: y + epais, bandes };
+}
+
+/* Position éclatée : chaque famille s'écarte, le toit monte, les murs sortent. */
+function eclater(A) {
+  for (const p of A.pieces) {
+    const e = p.pos.clone(), h = (p.n * 7919 % 100) / 100 - .5;
+    if (p.cat === 'plancher') { e.y = .1 + p.pos.y; e.x *= 1.16; }
+    else if (p.cat === 'murs' || p.cat === 'pignons') {
+      const cote = Math.abs(p.pos.x) > A.L / 2 - .08 && Math.abs(p.q.y) > .5;
+      e.y = .55 + p.pos.y * 1.5 + (p.cat === 'pignons' ? .35 : 0);
+      if (cote) { e.x += Math.sign(p.pos.x) * .75; } else e.z += Math.sign(p.pos.z) * .75;
+    } else if (p.cat === 'baies') { e.y = .6 + p.pos.y * 1.5; if (Math.abs(p.pos.z) >= A.D / 2 - .06) e.z += 1.6; else e.x += Math.sign(p.pos.x) * 1.5; }
+    else { const couv = p.cat === 'couverture'; e.y = p.pos.y + (couv ? 3.15 : 2.35); e.z *= couv ? 1.55 : 1.3; e.x *= couv ? 1.08 : 1.0; }
+    e.x += h * .04; p.posE = e;
+  }
+}
+
+/* Fusionneur : un maillage par matière, réécrit quand l'état change. */
+class Fusion {
+  constructor(groupe, matieres) { this.g = groupe; this.mats = matieres; this.maillages = {}; }
+  charger(A) {
+    for (const k in this.maillages) { this.g.remove(this.maillages[k]); this.maillages[k].geometry.dispose(); }
+    this.maillages = {}; this.A = A;
+    const tailles = {};
+    for (const p of A.pieces) for (const k in p.parties) tailles[k] = (tailles[k] || 0) + p.parties[k].pos.length / 3;
+    for (const k in tailles) {
+      const g = new T3.BufferGeometry(), n = tailles[k];
+      for (const [nom, t] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) {
+        const at = new T3.BufferAttribute(new Float32Array(n * t), t); if (nom === 'position' || nom === 'normal') at.setUsage(T3.DynamicDrawUsage); g.setAttribute(nom, at);
+      }
+      const m = new T3.Mesh(g, this.mats[k]); m.castShadow = k !== 'verre'; m.receiveShadow = true; m.frustumCulled = false; if (k === 'verre') m.renderOrder = 3;
+      this.maillages[k] = m; this.g.add(m);
+    }
+    const n = {};
+    for (const p of A.pieces) { p.off = {}; for (const k in p.parties) {
+      const s = p.parties[k], deb = n[k] || 0; p.off[k] = deb; n[k] = deb + s.pos.length / 3;
+      const g = this.maillages[k].geometry, uv = g.attributes.uv.array, col = g.attributes.color.array;
+      uv.set(s.uv, deb * 2);
+      const t = p.teinte;
+      for (let i = deb; i < n[k]; i++) { col[i * 3] = t; col[i * 3 + 1] = t * (t < .8 ? .97 : 1); col[i * 3 + 2] = t * (t < .8 ? .94 : 1); }
+    } }
+  }
+  /* etat(piece, outPos, outQuat) */
+  composer(etat) {
+    const pos = new T3.Vector3(), q = new T3.Quaternion(), m = new T3.Matrix4(), un = new T3.Vector3(1, 1, 1);
+    for (const p of this.A.pieces) {
+      etat(p, pos, q); m.compose(pos, q, un); const e = m.elements;
+      for (const k in p.parties) {
+        const s = p.parties[k], g = this.maillages[k].geometry, P = g.attributes.position.array, N = g.attributes.normal.array, a = s.pos, b = s.nor;
+        let j = p.off[k] * 3;
+        for (let i = 0; i < a.length; i += 3, j += 3) {
+          const x = a[i], y = a[i + 1], z = a[i + 2], u = b[i], v = b[i + 1], w = b[i + 2];
+          P[j] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[j + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[j + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+          N[j] = e[0] * u + e[4] * v + e[8] * w; N[j + 1] = e[1] * u + e[5] * v + e[9] * w; N[j + 2] = e[2] * u + e[6] * v + e[10] * w;
+        }
+      }
+    }
+    for (const k in this.maillages) { const at = this.maillages[k].geometry.attributes; at.position.needsUpdate = true; at.normal.needsUpdate = true; }
+  }
+}
+
+/* Le jardin, le ciel, l'atelier, le camion, les meubles. */
+
+
+const std = (o) => new T3.MeshStandardMaterial(o);
+const couleurMat = (c, rough = .7, metal = 0) => std({ color: c, roughness: rough, metalness: metal });
+
+function bloc(g, mat, dims, pos, rot, r = .012) {
+  const tris = boiteDouce(dims[0], dims[1], dims[2], r), P = [], N = [], U = [];
+  for (const t of tris) for (const v of t) { P.push(...v.p); N.push(...v.n); const ax = Math.abs(v.n[0]) ? 0 : Math.abs(v.n[1]) ? 1 : 2; U.push((ax === 0 ? v.p[2] : v.p[0]) / 1.2, (ax === 1 ? v.p[2] : v.p[1]) / .9); }
+  const geo = new T3.BufferGeometry();
+  geo.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T3.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new T3.Float32BufferAttribute(U, 2));
+  const m = new T3.Mesh(geo, mat); m.position.set(...pos); if (rot) m.rotation.set(...rot); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+}
+function tube(g, mat, a, b, r = .018) {
+  const A = new T3.Vector3(...a), B = new T3.Vector3(...b), d = B.clone().sub(A), l = d.length();
+  const m = new T3.Mesh(new T3.CylinderGeometry(r, r, l, 10), mat);
+  m.position.copy(A).add(B).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new T3.Vector3(0, 1, 0), d.normalize()); m.castShadow = true; g.add(m); return m;
+}
+function cyl(g, mat, r1, r2, h, pos, rot, seg = 24) {
+  const m = new T3.Mesh(new T3.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(...pos); if (rot) m.rotation.set(...rot); m.castShadow = m.receiveShadow = true; g.add(m); return m;
+}
+function tore(g, mat, R, r, pos, rot) {
+  const m = new T3.Mesh(new T3.TorusGeometry(R, r, 10, 44), mat); m.position.set(...pos); if (rot) m.rotation.set(...rot); m.castShadow = true; g.add(m); return m;
+}
+
+/* ---------- Ciel ---------- */
+function ciel() {
+  const u = { haut: { value: new T3.Color() }, bas: { value: new T3.Color() }, dirSoleil: { value: new T3.Vector3(0, 1, 0) }, soleil: { value: new T3.Color() }, etoiles: { value: 0 } };
+  const m = new T3.Mesh(new T3.SphereGeometry(90, 48, 24), new T3.ShaderMaterial({
+    uniforms: u, side: T3.BackSide, depthWrite: false, fog: false,
+    vertexShader: 'varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform vec3 haut, bas, soleil, dirSoleil; uniform float etoiles; varying vec3 d;
+      float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898,78.233,37.719)))*43758.5453); }
+      float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(vec3(i,1.)),h(vec3(i+vec2(1,0),1.)),f.x), mix(h(vec3(i+vec2(0,1),1.)),h(vec3(i+1.,1.)),f.x), f.y); }
+      void main(){
+        vec3 v = normalize(d);
+        float t = pow(clamp(v.y*2.6, 0.0, 1.0), 0.62);
+        vec3 c = mix(bas, haut, t);
+        vec2 q = vec2(atan(v.x, v.z)*4.0, v.y*26.0);
+        float nu = n(q)*.55 + n(q*2.3)*.3 + n(q*5.1)*.15;
+        c = mix(c, mix(bas, vec3(1.0), .12), smoothstep(.55, .85, nu) * smoothstep(.02,.12,v.y) * (1.0 - smoothstep(.18,.45,v.y)) * (1.0-etoiles) * .55);
+        float s = max(dot(v, normalize(dirSoleil)), 0.0);
+        c += soleil * (pow(s, 7.0)*.28 + pow(s, 900.0)*1.6);
+        vec3 g = floor(v*260.0);
+        c += vec3(.9,.95,1.0) * step(.9978, h(g)) * h(g+3.0) * .7 * etoiles * smoothstep(.03,.2,v.y);
+        gl_FragColor = vec4(c, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  }));
+  m.renderOrder = -10; m.frustumCulled = false;
+  return { m, u };
+}
+
+/* ---------- Herbe en touffes ---------- */
+function herbe(n) {
+  graine = 51;
+  const P = [], N = [], C = [], brins = 9;
+  for (let b = 0; b < brins; b++) {
+    const a = entre(0, 6.28), ox = entre(-.07, .07), oz = entre(-.07, .07), h = entre(.05, .1), pl = entre(.025, .085), l = entre(.006, .01), ca = Math.cos(a), sa = Math.sin(a);
+    const pt = (t, s) => { const w = l * (1 - t * .92) * s; return [ox + ca * w + -sa * pl * t * t, h * t * (1 - .18 * t), oz + sa * w + ca * pl * t * t]; };
+    const seg = 2;
+    for (let i = 0; i < seg; i++) {
+      const t0 = i / seg, t1 = (i + 1) / seg;
+      for (const [t, s] of [[t0, -1], [t0, 1], [t1, 1], [t0, -1], [t1, 1], [t1, -1]]) {
+        P.push(...pt(t, s)); N.push(-sa * .35, .9, ca * .35); const c = .66 + t * .4; C.push(c, c, c * .92);
+      }
+    }
+  }
+  const g = new T3.BufferGeometry();
+  g.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T3.Float32BufferAttribute(C, 3));
+  const u = { uTemps: { value: 0 }, uEmprise: { value: new T3.Vector4(0, 0, 2, 1) }, uPlat: { value: 1 }, uRoute: { value: -99 }, uDeck: { value: new T3.Vector4(99, 99, 0, 0) } };
+  const mat = new T3.MeshLambertMaterial({ vertexColors: true, side: T3.DoubleSide });
+  mat.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = 'uniform float uTemps, uPlat, uRoute; uniform vec4 uEmprise, uDeck;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec4 ip = instanceMatrix * vec4(0.0,0.0,0.0,1.0);
+      vec2 d = abs(ip.xz - uEmprise.xy) - uEmprise.zw;
+      vec2 e = abs(ip.xz - uDeck.xy) - uDeck.zw;
+      float hors = step(0.0, max(d.x, d.y)) * step(0.0, max(e.x, e.y));
+      transformed *= hors * uPlat * step(1.65, abs(ip.z - uRoute));
+      transformed.x += sin(uTemps*1.4 + ip.x*1.9 + ip.z*1.3) * position.y * position.y * 1.6;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n      normal = normalize(vNormal);');
+  };
+  const im = new T3.InstancedMesh(g, mat, n), m = new T3.Matrix4(), q = new T3.Quaternion(), c = new T3.Color(), up = new T3.Vector3(0, 1, 0);
+  const tons = [0x83994a, 0x7b9246, 0x8a9e4f, 0x768d43];
+  for (let i = 0; i < n; i++) {
+    const r = Math.pow(alea(), .66) * 14, a = alea() * 6.28, e = entre(.65, 1.35) * (alea() < .05 ? 1.7 : 1);
+    q.setFromAxisAngle(up, entre(0, 6.28));
+    m.compose(new T3.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r), q, new T3.Vector3(e, e * entre(.7, 1.3), e)); im.setMatrixAt(i, m);
+    c.set(tons[alea() * tons.length | 0]); im.setColorAt(i, c);
+  }
+  im.receiveShadow = true; im.frustumCulled = false;
+  return { im, u };
+}
+
+/* ---------- Brume ---------- */
+function brume() {
+  const t = tache(256, [[0, 'rgba(255,255,255,.85)'], [.5, 'rgba(255,255,255,.35)'], [1, 'rgba(255,255,255,0)']]);
+  const g = new T3.Group(); graine = 71;
+  const mat = new T3.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false, opacity: .4 });
+  for (let i = 0; i < 26; i++) {
+    const a = i / 26 * 6.283 + entre(-.1, .1), d = entre(9, 19), s = new T3.Sprite(mat);
+    s.position.set(Math.sin(a) * d, entre(.1, .9), Math.cos(a) * d); s.scale.set(entre(6, 11), entre(1.1, 2.4), 1); s.renderOrder = 4; g.add(s);
+  }
+  return { g, mat };
+}
+
+/* ---------- Vélo, table, chaises ---------- */
+function velo() {
+  const g = new T3.Group(), cadre = couleurMat(0x8e3b25, .35, .4), noir = couleurMat(0x161616, .8), acier = couleurMat(0xb8bcbd, .3, .9), selle = couleurMat(0x4a2f1d, .6);
+  const R = .33, av = [.54, R, 0], ar = [-.54, R, 0], ped = [-.08, .3, 0], hs = [-.22, .8, 0], hd = [.36, .82, 0];
+  for (const c of [av, ar]) { tore(g, noir, R, .022, c); tore(g, acier, R - .03, .008, c); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI; tube(g, acier, [c[0] + Math.cos(a) * (R - .03), c[1] + Math.sin(a) * (R - .03), 0], [c[0] - Math.cos(a) * (R - .03), c[1] - Math.sin(a) * (R - .03), 0], .0025); } }
+  tube(g, cadre, ped, hs); tube(g, cadre, hs, hd); tube(g, cadre, ped, [.38, .7, 0]); tube(g, cadre, ar, ped, .012); tube(g, cadre, ar, hs, .012); tube(g, cadre, [.4, .66, 0], av, .015); tube(g, cadre, [.4, .66, 0], [.34, .94, 0], .016);
+  tube(g, noir, [.34, .94, -.2], [.34, .94, .2], .014); tube(g, acier, hs, [-.25, .9, 0], .012);
+  bloc(g, selle, [.24, .05, .1], [-.25, .92, 0]); tore(g, acier, .085, .006, [ped[0], ped[1], .03]);
+  return g;
+}
+function salon(mapBois) {
+  const g = new T3.Group(), bois = std({ map: mapBois, roughness: .65, color: 0xe2c9a8 }), fer = couleurMat(0x25382f, .5, .5);
+  for (let i = 0; i < 6; i++) bloc(g, bois, [.9, .03, .108], [0, .74, -.29 + i * .116]);
+  for (const x of [-.36, .36]) for (const z of [-.24, .24]) tube(g, fer, [x, .72, z], [x * 1.08, 0, z * 1.12], .022);
+  const chaise = (x, ry) => {
+    const c = new T3.Group();
+    for (let i = 0; i < 4; i++) bloc(c, bois, [.42, .025, .095], [0, .45, -.15 + i * .1]);
+    for (const dx of [-.19, .19]) { tube(c, fer, [dx, .44, .17], [dx, 0, .2], .016); tube(c, fer, [dx, .9, -.21], [dx, 0, -.16], .016); }
+    for (let i = 0; i < 2; i++) bloc(c, bois, [.42, .08, .022], [0, .68 + i * .13, -.195 - i * .006]);
+    c.position.set(x, 0, 0); c.rotation.y = ry; g.add(c);
+  };
+  chaise(-.72, Math.PI / 2); chaise(.72, -Math.PI / 2 + .35);
+  cyl(g, couleurMat(0xd9d2c0, .35), .042, .036, .09, [-.15, .8, .05]); cyl(g, couleurMat(0xb35c34, .4), .06, .045, .1, [.2, .81, -.1]);
+  return g;
+}
+
+/* ---------- Atelier du fabricant ---------- */
+function hangar(mapBois) {
+  const g = new T3.Group(), tole = couleurMat(0x2f473d, .5, .35), sombre = couleurMat(0x141c18, .9), acier = couleurMat(0x8a9290, .4, .8), bois = std({ map: mapBois, roughness: .7 });
+  const W = 7, H = 3.2, P = 3.4;
+  bloc(g, sombre, [W, H, .1], [0, H / 2, -P]);
+  for (const x of [-W / 2, W / 2]) bloc(g, tole, [.12, H, P], [x, H / 2, -P / 2]);
+  for (let x = -W / 2; x <= W / 2 + .01; x += .25) { bloc(g, tole, [.07, H, .04], [x, H / 2, -P + .07]); if (Math.abs(x) > 2.6) bloc(g, tole, [.22, H, .06], [x, H / 2, 0]); }
+  bloc(g, tole, [W + .5, .7, .16], [0, H + .1, .02]);
+  bloc(g, couleurMat(0x3b423e, .7, .2), [W + .7, .1, P + .7], [0, H + .5, -P / 2], [.06, 0, 0]);
+  for (const x of [-2.6, 2.6]) bloc(g, acier, [.12, H, .14], [x, H / 2, 0]);
+  for (let j = 0; j < 7; j++) for (let i = 0; i < 6 - (j % 3); i++) bloc(g, bois, [2.4, .075, .15], [-1.5 + (j % 2) * .05, .06 + j * .085, -2.3 + i * .165], null, .006);
+  for (let i = 0; i < 9; i++) bloc(g, bois, [.09, 2.4, .05], [1.2 + i * .14, 1.2, -3.0], [-.1, 0, 0], .006);
+  bloc(g, acier, [1.5, .08, .7], [1.6, .85, -1.3]); for (const x of [1, 2.2]) for (const z of [-1.55, -1.05]) tube(g, acier, [x, .82, z], [x, 0, z], .035);
+  cyl(g, acier, .23, .23, .015, [1.6, 1.02, -1.3], [Math.PI / 2, 0, 0], 32);
+  return g;
+}
+
+/* ---------- Camion plateau ---------- */
+/* un profil vu de côté, épaissi sur z avec des arêtes adoucies */
+function profil(g, mat, pts, larg, z = 0, biseau = .035) {
+  const f = new T3.Shape(); pts.forEach((p, i) => p.length === 4 ? f.quadraticCurveTo(...p) : i ? f.lineTo(...p) : f.moveTo(...p));
+  const geo = new T3.ExtrudeGeometry(f, { depth: larg - 2 * biseau, bevelEnabled: biseau > 0, bevelThickness: biseau, bevelSize: biseau, bevelOffset: -biseau, bevelSegments: 3, curveSegments: 14 });
+  geo.translate(0, 0, -(larg - 2 * biseau) / 2);
+  const m = new T3.Mesh(geo, mat); m.position.z = z; m.castShadow = m.receiveShadow = true; g.add(m); return m;
+}
+function camion() {
+  const g = new T3.Group(), peinture = std({ color: 0xd6d0c0, roughness: .46, metalness: .08 }), vert = std({ color: 0x21443a, roughness: .5, metalness: .1 }), noir = couleurMat(0x191b1e, .75), pneu = couleurMat(0x101112, .92), vitre = std({ color: 0x2a4650, roughness: .05, metalness: .85 }), alu = couleurMat(0xb9bfc0, .32, .85), feu = std({ color: 0xffe9bd, emissive: 0xffc867, emissiveIntensity: .6 }), rouge = std({ color: 0xa3231b, emissive: 0x5a0d08, roughness: .3 });
+  /* châssis : deux longerons, réservoir, marchepied */
+  for (const z of [-.42, .42]) bloc(g, noir, [6.0, .18, .09], [.1, .66, z], null, .02);
+  for (const x of [-2.7, -1, .5]) bloc(g, noir, [.1, .12, .84], [x, .66, 0], null, .02);
+  cyl(g, alu, .23, .23, .95, [.55, .55, .78], [0, 0, Math.PI / 2], 28); for (const x of [.25, .85]) tore(g, noir, .232, .014, [x, .55, .78], [0, Math.PI / 2, 0]);
+  bloc(g, noir, [.8, .36, .42], [.55, .55, -.78], null, .06);
+  /* plateau : x de -2.9 à 1.6, dessus à .92 */
+  bloc(g, alu, [4.5, .1, 2.12], [-.65, .86, 0], null, .02);
+  for (const z of [-1.07, 1.07]) {
+    bloc(g, vert, [4.5, .24, .05], [-.65, .93, z], null, .012);
+    for (let k = 0; k < 3; k++) { const x = -2.9 + .75 + k * 1.5; bloc(g, vert, [1.36, .025, .02], [x, .99, z + Math.sign(z) * .03], null, .008); bloc(g, vert, [1.36, .025, .02], [x, .89, z + Math.sign(z) * .03], null, .008); }
+    for (const x of [-2.9, -1.4, .1, 1.6]) bloc(g, alu, [.07, .3, .075], [x, .94, z], null, .012);
+    for (const x of [-2.65, -1.7, -.6, .4, 1.25]) bloc(g, std({ color: 0xe8a23a, roughness: .4 }), [.11, .05, .02], [x, .84, z + Math.sign(z) * .02], null, .006);
+  }
+  bloc(g, vert, [.05, .24, 2.1], [-2.93, .93, 0], null, .012);
+  /* ridelle avant haute, grillagée */
+  for (const z of [-1.0, -.6, -.2, .2, .6, 1.0]) bloc(g, alu, [.04, 1.0, .04], [1.66, 1.45, z], null, .008);
+  for (const y of [1.2, 1.55, 1.95]) bloc(g, alu, [.05, .05, 2.08], [1.66, y, 0], null, .012);
+  /* cabine avancée : profil, pare-brise incliné, toit arrondi */
+  profil(g, peinture, [[1.86, .78], [3.34, .78], [3.42, .86], [3.45, 1.55], [3.45, 1.72, 3.4, 1.82], [3.14, 2.55], [3.08, 2.7, 2.9, 2.71], [2.02, 2.74], [1.86, 2.74, 1.86, 2.58]], 2.16, 0, .11);
+  profil(g, vert, [[1.86, .78], [3.34, .78], [3.42, .86], [3.425, 1.08], [1.86, 1.08]], 2.19, 0, .03);
+  /* pare-brise : posé sur la face inclinée */
+  { const a = Math.atan2(.26, .73); bloc(g, noir, [.03, .72, 1.94], [3.285, 2.17, 0], [0, 0, a], .02); bloc(g, vitre, [.03, .64, 1.86], [3.3, 2.175, 0], [0, 0, a], .02); bloc(g, noir, [.035, .64, .035], [3.305, 2.176, 0], [0, 0, a], .006);
+    for (const z of [-.5, .38]) tube(g, noir, [3.48, 1.86, z], [3.37, 2.1, z + .42], .011); }
+  for (const s of [-1, 1]) {
+    const z = s * 1.078;
+    profil(g, noir, [[2.17, 1.7], [3.29, 1.7], [3.05, 2.45], [3.0, 2.54, 2.9, 2.54], [2.25, 2.55], [2.17, 2.55, 2.17, 2.47]], .016, z + s * .002, 0);
+    profil(g, vitre, [[2.23, 1.76], [3.21, 1.76], [2.99, 2.42], [2.95, 2.48, 2.88, 2.48], [2.28, 2.49], [2.23, 2.49, 2.23, 2.44]], .016, z + s * .006, 0);
+    for (const x of [2.08, 3.0]) bloc(g, noir, [.012, 1.2, .012], [x, 1.45, z + s * .004], null, .003);
+    bloc(g, noir, [.19, .045, .035], [2.3, 1.55, z + s * .012], null, .01);
+    bloc(g, noir, [.7, .07, .2], [2.55, .6, s * .99], null, .02); bloc(g, noir, [.7, .07, .16], [2.55, .42, s * 1.0], null, .02);
+    tube(g, noir, [3.34, 1.82, z], [3.5, 1.92, s * 1.27], .016); tube(g, noir, [3.3, 2.38, s * 1.04], [3.5, 2.28, s * 1.27], .016);
+    bloc(g, noir, [.07, .46, .17], [3.51, 2.07, s * 1.29], null, .03); bloc(g, alu, [.01, .4, .13], [3.47, 2.07, s * 1.29], null, .004);
+    bloc(g, std({ color: 0xf09a2e, emissive: 0x6a3b00 }), [.14, .08, .04], [3.3, 1.2, z + s * .02], null, .012);
+    bloc(g, rouge, [.04, .12, .26], [-2.95, .72, s * .82], null, .012);
+  }
+  /* calandre, optiques, pare-chocs, plaque */
+  bloc(g, noir, [.03, .42, 1.2], [3.455, 1.36, 0], null, .012); for (let i = 0; i < 4; i++) bloc(g, alu, [.02, .022, 1.14], [3.475, 1.21 + i * .1, 0], null, .006);
+  for (const z of [-.82, .82]) { bloc(g, noir, [.05, .2, .34], [3.445, 1.2, z], null, .02); bloc(g, feu, [.03, .13, .25], [3.475, 1.2, z], null, .012); }
+  bloc(g, noir, [.22, .3, 2.2], [3.42, .72, 0], null, .08); bloc(g, couleurMat(0xf2efe4, .6), [.02, .13, .46], [3.54, .72, 0], null, .006);
+  bloc(g, noir, [.02, .3, 2.0], [-2.98, .66, 0], null, .006);
+  /* roues : pneu rond, jante creuse, moyeu, boulons */
+  const roues = [];
+  for (const x of [2.62, -1.5, -2.36]) for (const z of [-.95, .95]) {
+    const r = new T3.Group(), s = Math.sign(z); r.position.set(x, .44, z);
+    const gomme = new T3.Mesh(new T3.LatheGeometry([[.25, -.15], [.36, -.16], [.415, -.14], [.44, -.09], [.44, .09], [.415, .14], [.36, .16], [.25, .15]].map(p => new T3.Vector2(...p)), 40), pneu);
+    gomme.rotation.x = Math.PI / 2; gomme.castShadow = true; r.add(gomme);
+    for (const d of [-.05, .02]) tore(r, noir, .442, .007, [0, 0, d]);
+    cyl(r, noir, .26, .26, .2, [0, 0, 0], [Math.PI / 2, 0, 0], 32); tore(r, alu, .235, .026, [0, 0, s * .12]);
+    cyl(r, alu, .2, .2, .03, [0, 0, s * .1], [Math.PI / 2, 0, 0], 32); cyl(r, alu, .075, .1, .09, [0, 0, s * .15], [Math.PI / 2, 0, 0]);
+    for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283; cyl(r, noir, .034, .034, .02, [Math.cos(a) * .15, Math.sin(a) * .15, s * .118], [Math.PI / 2, 0, 0], 12); }
+    g.add(r); roues.push(r);
+  }
+  /* garde-boue en arc au-dessus des roues */
+  const arc = (x0, rayon) => { const pts = []; for (let i = 0; i <= 14; i++) { const a = Math.PI * (1 - i / 14); pts.push([x0 + Math.cos(a) * rayon, .44 + Math.sin(a) * rayon]); } for (let i = 14; i >= 0; i--) { const a = Math.PI * (1 - i / 14); pts.push([x0 + Math.cos(a) * (rayon + .07), .44 + Math.sin(a) * (rayon + .07)]); } return pts; };
+  for (const z of [-1.0, 1.0]) {
+    profil(g, noir, arc(2.62, .49), .34, z * .95, .012);
+    for (const x of [-1.5, -2.36]) { bloc(g, noir, [.62, .05, .32], [x, .8, z * .93], null, .015); for (const d of [-1, 1]) bloc(g, noir, [.05, .24, .32], [x + d * .4, .7, z * .93], [0, 0, d * .6], .012); bloc(g, pneu, [.03, .34, .32], [x - .47, .45, z * .95], null, .006); }
+  }
+  return { g, roues };
+}
+
+/* ---------- Intérieurs ---------- */
+function interieur(usage, L, D, mapBois) {
+  const g = new T3.Group(), bois = std({ map: mapBois, roughness: .6, color: 0xd9bd98 }), vert = couleurMat(0x2e5347, .55, .2), acier = couleurMat(0xaab0ae, .35, .85), noir = couleurMat(0x1b1d1f, .5, .4), creme = couleurMat(0xece3cf, .8), terre = couleurMat(0xb5653c, .8), carton = couleurMat(0xb98f5e, .9);
+  const fond = -D / 2 + EP / 2 + .02, sol = BASE, lon = Math.min(L - .3, 2.3), bx = -L / 2 + .12;
+  graine = 83;
+  const manche = std({ map: mapBois, roughness: .45, color: 0xf0d2a4 }), fonte = couleurMat(0x7b848a, .3, .85), lame = couleurMat(0xc9ced0, .22, .9);
+  const caisse = (x, y, z, w, h, p) => {            /* caisse à claire-voie */
+    for (const dz of [-p / 2, p / 2]) for (let i = 0; i < 3; i++) bloc(g, manche, [w, h * .26, .016], [x, y + h * (.16 + i * .34), z + dz], null, .004);
+    for (const dx of [-w / 2 + .01, w / 2 - .01]) { for (let i = 0; i < 3; i++) bloc(g, manche, [.016, h * .26, p], [x + dx, y + h * (.16 + i * .34), z], null, .004); for (const dz of [-p / 2 + .02, p / 2 - .02]) bloc(g, bois, [.035, h, .035], [x + dx, y + h / 2, z + dz], null, .004); }
+  };
+  const arrosoir = (x, y, z) => {
+    cyl(g, vert, .095, .11, .2, [x, y + .1, z]); tore(g, vert, .095, .009, [x, y + .2, z], [Math.PI / 2, 0, 0]);
+    tube(g, vert, [x + .09, y + .05, z], [x + .29, y + .24, z], .017); cyl(g, fonte, .042, .022, .035, [x + .3, y + .25, z], [0, 0, -.84]);
+    tore(g, vert, .085, .012, [x - .03, y + .22, z]);
+  };
+  const pot = (x, y, z, r) => { cyl(g, terre, r, r * .68, r * 1.7, [x, y + r * .85, z]); cyl(g, terre, r * 1.13, r * 1.13, r * .32, [x, y + r * 1.62, z]); };
+  if (usage === 'atelier') {
+    const h0 = sol + .88;
+    bloc(g, bois, [lon, .085, .58], [0, h0, fond + .3], null, .014);
+    for (const x of [-lon / 2 + .08, lon / 2 - .08]) for (const z of [.08, .52]) bloc(g, bois, [.085, .85, .085], [x, sol + .425, fond + z], null, .01);
+    bloc(g, bois, [lon - .14, .035, .46], [0, sol + .28, fond + .3]);
+    const G = g, sombre = std({ map: mapBois, roughness: .5, color: 0x8a6a4c });
+    bloc(G, couleurMat(0x35524a, .9), [lon, .72, .022], [0, sol + 1.43, fond + .02]);
+    for (const y of [-.375, .375]) bloc(G, bois, [lon + .06, .035, .035], [0, sol + 1.43 + y, fond + .026], null, .006);
+    for (const x of [-1, 1]) bloc(G, bois, [.035, .75, .035], [x * (lon / 2 + .012), sol + 1.43, fond + .026], null, .006);
+    { const g = new T3.Group();
+    /* égoïne */
+    const f = new T3.Shape(); f.moveTo(0, .075); f.lineTo(.5, .035); f.lineTo(.5, -.015); for (let i = 1; i <= 20; i++) { f.lineTo(.5 - i * .025 + .012, -.015 - i * .0028 - .014); f.lineTo(.5 - i * .025, -.015 - i * .0028); } f.lineTo(0, .075);
+    const scie = new T3.Mesh(new T3.ExtrudeGeometry(f, { depth: .004, bevelEnabled: false }), lame); scie.position.set(-lon * .36, sol + 1.45, fond + .045); g.add(scie);
+    { const p = new T3.Shape(); p.moveTo(.03, .085); p.lineTo(-.05, .1); p.quadraticCurveTo(-.115, .085, -.12, .03); p.quadraticCurveTo(-.125, -.055, -.06, -.07); p.lineTo(.03, -.03); p.closePath();
+      const o = new T3.Path(); o.absellipse(-.052, .018, .026, .04, 0, 6.283); p.holes.push(o);
+      const m = new T3.Mesh(new T3.ExtrudeGeometry(p, { depth: .014, bevelEnabled: true, bevelSize: .004, bevelThickness: .004, bevelSegments: 2 }), sombre); m.position.set(-lon * .36, sol + 1.45, fond + .04); g.add(m); }
+    /* marteau */
+    const mx = lon * .06; tube(g, manche, [mx, sol + 1.24, fond + .055], [mx, sol + 1.56, fond + .055], .019); bloc(g, fonte, [.15, .058, .05], [mx + .012, sol + 1.585, fond + .055], null, .012);
+    /* maillet */
+    const ix = lon * .22; tube(g, manche, [ix, sol + 1.27, fond + .055], [ix, sol + 1.52, fond + .055], .018); cyl(g, bois, .05, .05, .15, [ix, sol + 1.56, fond + .06], [0, 0, Math.PI / 2]);
+    /* équerre et ciseaux à bois, rangés par taille */
+    const ex = lon * .37; bloc(g, sombre, [.045, .2, .022], [ex, sol + 1.35, fond + .05], null, .004); bloc(g, lame, [.24, .04, .004], [ex - .1, sol + 1.45, fond + .05], null, .001);
+    for (let i = 0; i < 3; i++) { const cx = -lon * .08 + i * .055 - .06, h = .1 + i * .012; tube(g, manche, [cx, sol + 1.5, fond + .055], [cx, sol + 1.59, fond + .055], .013); bloc(g, lame, [.014 + i * .005, h, .005], [cx, sol + 1.5 - h / 2, fond + .055], null, .001); }
+    /* ombre portée de chaque outil sur le panneau, puis les clous qui le tiennent */
+    const nuitee = new T3.MeshBasicMaterial({ color: 0x06100d, transparent: true, opacity: .42, depthWrite: false });
+    const om = g.clone(); om.traverse(o => { if (o.isMesh) { o.material = nuitee; o.castShadow = o.receiveShadow = false; } }); om.scale.z = .02; om.position.set(.022, -.03, (fond + .0335) - .02 * fond); G.add(om, g);
+    for (const [x, y] of [[-lon * .36 - .052, 1.5], [-lon * .36 + .4, 1.5], [lon * .06 - .03, 1.55], [lon * .06 + .03, 1.55], [lon * .22 - .03, 1.5], [lon * .22 + .03, 1.5], [ex, 1.43]]) cyl(G, fonte, .006, .006, .06, [x, sol + y, fond + .055], [Math.PI / 2, 0, 0], 8);
+    bloc(G, sombre, [.26, .03, .05], [-lon * .08 - .005, sol + 1.5, fond + .045], null, .005); }
+    /* étau et rabot */
+    const vx = -lon * .34; bloc(g, fonte, [.14, .07, .12], [vx, h0 + .075, fond + .45]); for (const d of [-.035, .045]) bloc(g, fonte, [.17, .075, .032], [vx, h0 + .14, fond + .5 + d], null, .008); tube(g, lame, [vx - .13, h0 + .08, fond + .58], [vx + .13, h0 + .08, fond + .58], .009);
+    const rx = lon * .1; bloc(g, manche, [.3, .075, .085], [rx, h0 + .08, fond + .36], null, .016); tore(g, manche, .036, .016, [rx - .09, h0 + .14, fond + .36]); cyl(g, manche, .02, .028, .07, [rx + .09, h0 + .15, fond + .36]);
+    caisse(-lon * .22, sol + .3, fond + .3, .5, .24, .34); arrosoir(lon * .24, sol + .3, fond + .32);
+  } else if (usage === 'bureau') {
+    const lb = Math.min(lon, 1.6);
+    bloc(g, bois, [lb, .04, .65], [0, sol + .74, fond + .34]);
+    for (const x of [-lb / 2 + .05, lb / 2 - .05]) { tube(g, noir, [x, sol + .72, fond + .08], [x, sol, fond + .08], .022); tube(g, noir, [x, sol + .72, fond + .6], [x, sol, fond + .6], .022); }
+    bloc(g, noir, [.62, .37, .025], [0, sol + 1.08, fond + .16]); bloc(g, std({ color: 0x0e1b22, emissive: 0x3f7f86, emissiveIntensity: .8 }), [.58, .33, .005], [0, sol + 1.08, fond + .176], null, .002);
+    tube(g, acier, [0, sol + .76, fond + .16], [0, sol + .9, fond + .15], .015); bloc(g, acier, [.2, .012, .14], [0, sol + .766, fond + .2]);
+    bloc(g, creme, [.4, .018, .14], [0, sol + .77, fond + .46]); cyl(g, terre, .04, .035, .09, [.34, sol + .81, fond + .42]);
+    const lx = -lb / 2 + .18; cyl(g, noir, .07, .08, .02, [lx, sol + .77, fond + .24]); tube(g, noir, [lx, sol + .77, fond + .24], [lx - .02, sol + 1.1, fond + .2], .01); tube(g, noir, [lx - .02, sol + 1.1, fond + .2], [lx + .12, sol + 1.2, fond + .28], .01);
+    cyl(g, std({ color: 0xffd9a0, emissive: 0xffb35c, emissiveIntensity: 1.4 }), .03, .07, .1, [lx + .14, sol + 1.16, fond + .3], [0, 0, .5]);
+    bloc(g, vert, [.46, .07, .44], [.1, sol + .47, fond + .86]); bloc(g, vert, [.44, .46, .06], [.1, sol + .8, fond + 1.07], [.08, 0, 0], .03); cyl(g, noir, .03, .03, .42, [.1, sol + .24, fond + .86]); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; tube(g, noir, [.1, sol + .06, fond + .86], [.1 + Math.cos(a) * .25, sol + .03, fond + .86 + Math.sin(a) * .25], .016); }
+    for (let j = 0; j < 2; j++) { const y = sol + 1.45 + j * .34; bloc(g, bois, [.8, .025, .2], [lb * .3, y, fond + .11]); let x = lb * .3 - .36; while (x < lb * .3 + .25) { const l = entre(.025, .05), h = entre(.17, .26); bloc(g, [vert, terre, creme, noir][alea() * 4 | 0], [l, h, .14], [x, y + h / 2 + .012, fond + .11]); x += l + .006; } }
+    const px = L / 2 - .3; cyl(g, terre, .14, .1, .26, [px, sol + .13, fond + .25]); for (let i = 0; i < 26; i++) { const a = entre(0, 6.28), h = entre(.2, .65), r = entre(.05, .2); const f = new T3.Mesh(new T3.SphereGeometry(.07, 8, 6), vert); f.scale.set(.5, 1, .15); f.position.set(px + Math.cos(a) * r, sol + .28 + h, fond + .25 + Math.sin(a) * r * .5); f.rotation.set(entre(-.6, .6), a, entre(-.8, .8)); g.add(f); }
+    bloc(g, couleurMat(0x9c4f35, .95), [lb * .9, .012, D * .5], [0, sol + .006, .1]);
+  } else {
+    const l = Math.min(L - .5, 2.1);
+    for (const x of [-l / 2, l / 2]) for (const z of [.04, .44]) bloc(g, bois, [.06, 1.75, .06], [x, sol + .88, fond + z], null, .008);
+    for (const y of [.3, .92, 1.54]) bloc(g, bois, [l + .14, .04, .48], [0, sol + y, fond + .24], null, .008);
+    caisse(-l * .26, sol + .32, fond + .24, l * .36, .34, .36); caisse(l * .22, sol + .32, fond + .24, l * .36, .34, .36);
+    caisse(l * .2, sol + .94, fond + .24, l * .38, .32, .36); arrosoir(-l * .3, sol + .94, fond + .24);
+    for (const [x, r, n] of [[-l * .33, .085, 3], [-l * .1, .068, 2]]) for (let i = 0; i < n; i++) pot(x, sol + 1.56 + i * r * .7, fond + .24, r);
+    for (let i = 0; i < 5; i++) tore(g, couleurMat(0x3f6a3c, .6), .16 - (i % 2) * .012, .02, [l * .27, sol + 1.74, fond + .14 + i * .03]);
+    const v = velo(); v.scale.setScalar(.92); v.position.set(L / 2 - .2, sol, .05); v.rotation.y = Math.PI / 2; if (L > 2.4) g.add(v);
+    /* bêche et râteau appuyés au mur */
+    for (let i = 0; i < 2; i++) { const z = -.02 + i * .24; tube(g, manche, [bx + .17, sol + .12, z], [bx + .02, sol + 1.42, z], .018); tube(g, manche, [bx + .02, sol + 1.42, z - .05], [bx + .02, sol + 1.42, z + .05], .016);
+      if (i) { bloc(g, fonte, [.03, .03, .26], [bx + .17, sol + .12, z]); for (let k = 0; k < 6; k++) bloc(g, fonte, [.015, .1, .012], [bx + .17, sol + .06, z - .11 + k * .044], null, .003); } else bloc(g, fonte, [.02, .24, .17], [bx + .19, sol + .12, z], [0, 0, .11], .006); }
+  }
+  g.traverse(o => { if (o.isMesh) o.castShadow = false; });
+  return g;
+}
+
+/* Le jardin en volume : arbres, arbustes, clôture, terrasse, vivaces, lointain brumeux. */
+
+function feuillage() {                     /* une touffe de feuilles, détourée */
+  graine = 201;
+  const c = toile(256, 256), g = c.getContext('2d');
+  for (let i = 0; i < 230; i++) {
+    const a = entre(0, 6.28), d = Math.pow(alea(), .6) * 108, x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d, l = entre(11, 20), v = entre(178, 255) * (y > 160 ? .86 : 1) | 0;
+    g.fillStyle = `rgb(${v},${v},${v})`; g.save(); g.translate(x, y); g.rotate(entre(0, 6.28)); g.beginPath(); g.ellipse(0, 0, l, l * .46, 0, 0, 6.3); g.fill(); g.restore();
+  }
+  return texture(c, true, false);
+}
+
+/* Matière des feuilles : éclairées selon leur place dans la couronne, voilées au loin. */
+/* Rien ne pousse entre l'œil et le sujet : toute touffe plus proche que le sujet se replie. */
+const DEGAGE = `uniform float uSujet; float degage(vec4 c) {
+  float z = -(viewMatrix * c).z, pres = 1.0 - smoothstep(uSujet * .94, uSujet * 1.08, z);
+  return 1.0 - pres * smoothstep(5.2, 6.6, length(c.xz)); }\n`;
+function matFeuilles(map, u) {
+  const m = new T3.MeshLambertMaterial({ map, alphaTest: .5, side: T3.DoubleSide });
+  m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, u);
+    s.vertexShader = 'attribute vec3 aN; varying vec3 vN2; varying float vH;\n' + DEGAGE + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      vec4 wp = modelMatrix * instanceMatrix * vec4(0.0,0.0,0.0,1.0);
+      vH = smoothstep(16.0, 52.0, length(wp.xz));
+      transformed *= degage(wp);
+      vN2 = normalize((viewMatrix * vec4(aN, 0.0)).xyz);`);
+    s.fragmentShader = 'uniform vec3 uVoile; uniform float uForce; varying vec3 vN2; varying float vH;\n' + s.fragmentShader
+      .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n      normal = normalize(vN2);')
+      .replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = mix(gl_FragColor.rgb, uVoile, vH * uForce);\n#include <tonemapping_fragment>');
+  };
+  return m;
+}
+
+/* Une pépinière : on y sème des touffes et des troncs, puis on fabrique deux maillages. */
+function pepiniere(map, u) {
+  const F = [], B = [];
+  const touffe = (x, y, z, s, nx, ny, nz, col) => F.push({ x, y, z, s, n: [nx, ny + .45, nz], col });
+  const masse = (cx, cy, cz, rx, ry, rz, n, s, ton) => {
+    for (let i = 0; i < n; i++) {
+      const v = entre(-1, 1), t = entre(0, 6.28), rr = Math.sqrt(1 - v * v), d = entre(.72, 1.05), dx = Math.cos(t) * rr, dz = Math.sin(t) * rr;
+      const col = new T3.Color(ton).multiplyScalar(entre(.86, 1.12) * (.8 + .3 * (v + 1) / 2));
+      touffe(cx + dx * rx * d, cy + v * ry * d, cz + dz * rz * d, s * entre(.75, 1.3), dx, v, dz, col);
+    }
+  };
+  const bois = (a, b, r0, r1) => B.push({ a, b, r: (r0 + r1) / 2 });
+  return {
+    masse, bois,
+    finir(groupe) {
+      const geo = new T3.PlaneGeometry(1, 1), aN = new Float32Array(F.length * 3);
+      const im = new T3.InstancedMesh(geo, matFeuilles(map, u), F.length), m = new T3.Matrix4(), q = new T3.Quaternion(), e = new T3.Euler(), v = new T3.Vector3(), up = new T3.Vector3(0, 0, 1);
+      F.forEach((f, i) => {
+        const n = new T3.Vector3(...f.n).normalize(); aN.set([n.x, n.y, n.z], i * 3);
+        q.setFromUnitVectors(up, v.set(n.x + entre(-.7, .7), n.y * .5 + entre(-.5, .5), n.z + entre(-.7, .7)).normalize());
+        q.multiply(new T3.Quaternion().setFromAxisAngle(up, entre(0, 6.28)));
+        m.compose(new T3.Vector3(f.x, f.y, f.z), q, new T3.Vector3(f.s, f.s, f.s)); im.setMatrixAt(i, m); im.setColorAt(i, f.col);
+      });
+      geo.setAttribute('aN', new T3.InstancedBufferAttribute(aN, 3)); im.frustumCulled = false; groupe.add(im);
+      if (B.length) {
+        const mb = new T3.MeshLambertMaterial({ color: 0x5b4a3a });
+        mb.onBeforeCompile = (s) => { Object.assign(s.uniforms, u); s.vertexShader = DEGAGE + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed *= degage(modelMatrix * instanceMatrix * vec4(0.0,0.0,0.0,1.0));'); };
+        const t = new T3.InstancedMesh(new T3.CylinderGeometry(.75, 1.15, 1, 7), mb, B.length), haut = new T3.Vector3(0, 1, 0);
+        B.forEach((b, i) => { const A = new T3.Vector3(...b.a), C = new T3.Vector3(...b.b), d = C.clone().sub(A), l = d.length(); q.setFromUnitVectors(haut, d.normalize()); m.compose(A.add(C).multiplyScalar(.5), q, new T3.Vector3(b.r, l, b.r)); t.setMatrixAt(i, m); });
+        t.frustumCulled = false; groupe.add(t);
+      }
+    }
+  };
+}
+
+function arbre(p, x, z, h, genre, ton, k) {
+  if (genre === 0) {          /* conifère */
+    p.bois([x, 0, z], [x, h * .85, z], .14, .04);
+    const et = 9;
+    for (let i = 0; i < et; i++) { const t = i / (et - 1), r = h * .23 * (1 - t * .9) * entre(.85, 1.15); p.masse(x + entre(-.1, .1), h * (.14 + t * .83), z + entre(-.1, .1), r, h * .055, r, Math.round((26 - i * 2) * k), .5 + r * .25, ton); }
+  } else if (genre === 1) {   /* élancé */
+    p.bois([x, 0, z], [x, h * .5, z], .13, .08);
+    p.masse(x, h * .52, z, h * .17, h * .46, h * .17, Math.round(280 * k), h * .09, ton);
+    p.masse(x + entre(-.2, .2), h * .86, z, h * .08, h * .14, h * .08, Math.round(60 * k), h * .07, ton);
+  } else {                    /* feuillu à plusieurs masses */
+    const cy = h * entre(.5, .62), R = h * entre(.27, .35);
+    p.bois([x, 0, z], [x + entre(-.2, .2), cy * .8, z], .2, .12);
+    p.masse(x, cy, z, R, R * .9, R, Math.round(210 * k), h * .11, ton);
+    const n = 3 + (alea() * 3 | 0);
+    for (let i = 0; i < n; i++) {
+      const a = entre(0, 6.28), d = R * entre(.6, 1), bx = x + Math.cos(a) * d, bz = z + Math.sin(a) * d, by = cy + entre(-.4, .75) * R, r = R * entre(.45, .75);
+      p.bois([x, cy * .65, z], [bx, by, bz], .07, .03);
+      p.masse(bx, by, bz, r, r * .85, r, Math.round(90 * k), h * .095, ton);
+    }
+  }
+}
+
+function jardinVolume(mobile) {
+  const g = new T3.Group(), map = feuillage(), u = { uVoile: { value: new T3.Color() }, uForce: { value: .7 }, uSujet: { value: 0 } };
+  const p = pepiniere(map, u), k = mobile ? .55 : 1;
+  graine = 233;
+  const tons = [0x5f7f3c, 0x4a6b38, 0x74893f, 0x3f6146, 0x86903f, 0x567347];
+  const libre = (x, z) => !(Math.abs(z - 6) < 3.4) && !(x > -28 && x < -15 && z > -7 && z < 5);
+  /* deux couronnes d'arbres, écarts et tailles tirés au sort */
+  for (const [n, r0, r1, h0, h1, kk] of [[30, 17.5, 23, 3.2, 6.6, 1], [46, 27, 40, 4.5, 9.5, .55]]) {
+    for (let i = 0; i < n; i++) {
+      const a = (i + entre(-.45, .45)) / n * 6.283, d = entre(r0, r1), x = Math.sin(a) * d, z = Math.cos(a) * d;
+      const gr = alea(), genre = gr < .2 ? 0 : gr < .34 ? 1 : 2;
+      if (libre(x, z)) arbre(p, x, z, entre(h0, h1), genre, tons[alea() * tons.length | 0], k * kk);
+    }
+  }
+  /* haie libre qui ferme l'horizon : tailles et hauteurs au hasard */
+  for (let i = 0; i < 64; i++) {
+    const a = (i + entre(-.5, .5)) / 64 * 6.283, d = entre(15, 19), x = Math.sin(a) * d, z = Math.cos(a) * d, r = entre(.8, 1.9);
+    if (libre(x, z)) p.masse(x, r * entre(.5, .8), z, r, r * entre(.65, 1), r, Math.round(75 * k), .5 + r * .14, tons[alea() * tons.length | 0]);
+  }
+  /* arbustes en désordre entre la clôture et les arbres */
+  for (let i = 0; i < 90; i++) {
+    const a = entre(0, 6.28), d = entre(10.5, 17), x = Math.sin(a) * d, z = Math.cos(a) * d, r = entre(.35, 1.05);
+    if (libre(x, z) && z < 3) p.masse(x, r * .6, z, r, r * .75, r, Math.round(75 * k), .34 + r * .12, tons[alea() * tons.length | 0]);
+  }
+  p.finir(g);
+  return { g, u, map };
+}
+
+/* Clôture en trois pans : on efface celui qui passe devant l'oeil. */
+function cloture(mapBois) {
+  const g = new T3.Group(), b = std({ map: mapBois, roughness: .85, color: 0x9a7d5c }), pans = {};
+  graine = 241;
+  for (const [nom, ax, c, a0, a1] of [['fond', 'x', -7.4, -9, 9], ['gauche', 'z', -9, -7.4, 3.2], ['droite', 'z', 9, -7.4, 3.2]]) {
+    const pan = new T3.Group(); pans[nom] = pan; g.add(pan);
+    const pos = (t, y, e = 0) => ax === 'x' ? [t, y, c + e] : [c + e, y, t], dim = (l, h, ep) => ax === 'x' ? [l, h, ep] : [ep, h, l];
+    for (let t = a0; t <= a1; t += .175) bloc(pan, b, dim(.12, entre(.98, 1.04), .022), pos(t, .54), null, .006);
+    for (const y of [.3, .82]) bloc(pan, b, dim(a1 - a0, .07, .035), pos((a0 + a1) / 2, y, -.03), null, .006);
+    for (let t = a0; t <= a1 + .01; t += 1.8) bloc(pan, b, dim(.11, 1.2, .11), pos(t, .6, -.06), null, .02);
+    pan.traverse(o => { if (o.isMesh) o.castShadow = false; });
+    fondre(pan);
+  }
+  return { g, pans };
+}
+/* réunit les maillages d'un groupe qui partagent une matière : bien moins d'appels de dessin */
+function fondre(groupe) {
+  groupe.updateMatrixWorld(true);
+  const inv = groupe.matrixWorld.clone().invert(), par = new Map();
+  groupe.traverse(o => { if (!o.isMesh || o.isInstancedMesh) return; const k = o.material.uuid + (o.castShadow ? 1 : 0); if (!par.has(k)) par.set(k, { mat: o.material, ombre: o.castShadow, liste: [] }); par.get(k).liste.push(o); });
+  for (const { mat, ombre, liste } of par.values()) {
+    if (liste.length < 2) continue;
+    const P = [], N = [], U = [];
+    for (const o of liste) {
+      const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+      geo.applyMatrix4(inv.clone().multiply(o.matrixWorld));
+      for (const v of geo.attributes.position.array) P.push(v); for (const v of geo.attributes.normal.array) N.push(v); for (const v of geo.attributes.uv.array) U.push(v);
+      geo.dispose(); o.geometry.dispose(); o.parent.remove(o);
+    }
+    const geo = new T3.BufferGeometry();
+    geo.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new T3.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new T3.Float32BufferAttribute(U, 2));
+    const m = new T3.Mesh(geo, mat); m.castShadow = ombre; m.receiveShadow = true; groupe.add(m);
+  }
+}
+
+/* Terrasse en lames, posée devant à gauche de la porte. */
+function terrasse(mapBois) {
+  const g = new T3.Group(), b = std({ map: mapBois, roughness: .7, color: 0xbd9871 });
+  for (let i = 0; i < 17; i++) bloc(g, b, [2.3, .05, .1], [0, .045, -.85 + i * .106], null, .006);
+  g.traverse(o => { if (o.isMesh) o.castShadow = false; });
+  fondre(g); return g;
+}
+
+/* Un massif de vivaces : feuillage, épis mauves, têtes claires. */
+function massif(map, u, seed, long) {
+  graine = seed;
+  const g = new T3.Group(), p = pepiniere(map, u);
+  for (let i = 0; i < 9; i++) { const x = entre(-long / 2, long / 2), z = entre(-.2, .2), r = entre(.13, .3); p.masse(x, r * .55, z, r, r * .7, r, 38, .15, [0x6c8a48, 0x87984c, 0x5b7a55][alea() * 3 | 0]); }
+  p.finir(g);
+  const epi = new T3.IcosahedronGeometry(1, 0);
+  const fleurs = new T3.InstancedMesh(epi, new T3.MeshLambertMaterial(), 150), m = new T3.Matrix4(), q = new T3.Quaternion(), c = new T3.Color();
+  for (let i = 0; i < 150; i++) {
+    const mauve = i < 100, x = entre(-long / 2, long / 2), z = entre(-.24, .24), y = mauve ? entre(.3, .56) : entre(.2, .38);
+    m.compose(new T3.Vector3(x, y, z), q, mauve ? new T3.Vector3(.014, .045, .014) : new T3.Vector3(.028, .016, .028)); fleurs.setMatrixAt(i, m);
+    fleurs.setColorAt(i, c.set(mauve ? [0x8f6fb5, 0x7a5ca6, 0xa486c4][alea() * 3 | 0] : 0xf3ead2));
+  }
+  g.add(fleurs); return g;
+}
+
+/* Lointain : peint tout petit puis étiré, donc flou et pâle. */
+function lointain() {
+  graine = 263;
+  const W = 512, H = 64, c = toile(W, H), g = c.getContext('2d');
+  for (const [base, amp, col] of [[30, 16, 'rgba(160,184,178,.85)'], [46, 14, 'rgba(126,156,140,.92)']]) {
+    const n = bruit2(32, 4);
+    for (let x = 0; x < W; x += 3) { const y = base - n(x / W * 32, 1) * amp; g.fillStyle = col; for (let k = 0; k < 2; k++) { g.beginPath(); g.arc(x + entre(-2, 2), y + entre(0, 5), entre(2.5, 7), 0, 6.3); g.fill(); } g.fillRect(x - 2, y + 2, 5, H); }
+  }
+  g.globalCompositeOperation = 'source-atop';
+  const d = g.createLinearGradient(0, 24, 0, H); d.addColorStop(0, 'rgba(212,224,214,0)'); d.addColorStop(1, 'rgba(212,224,214,.8)'); g.fillStyle = d; g.fillRect(0, 0, W, H);
+  const t = texture(c, true, false); t.wrapS = T3.RepeatWrapping; return t;
+}
+
+/* La scène : un seul canevas, une seule position de défilement. */
+
+
+const V3 = (x, y, z) => new T3.Vector3(x, y, z);
+const AMB = {
+  aube: { vo: '#6a5644', haut: '#2f4a5c', bas: '#f3b482', soleil: '#ff9a4d', ds: [-.78, .2, .5], si: 3.0, hc: '#9db8c9', hs: '#4a3f2a', hi: 1.0, expo: 1.0, brouil: '#a5836c', bd: .012, lueur: 1.0, brume: .34, et: 0, loin: '#d0a78c', env: .45, studio: 0 },
+  jour: { vo: '#a3bb9c', haut: '#4f86ae', bas: '#dbe7dd', soleil: '#ffedcb', ds: [.55, .62, .62], si: 3.5, hc: '#cfe2ff', hs: '#5c5530', hi: 1.15, expo: 1.0, brouil: '#cbd9d0', bd: .011, lueur: .12, brume: .08, et: 0, loin: '#dfe8dc', env: .6, studio: 0 },
+  bois: { vo: '#f1e4c8', haut: '#e4d0ab', bas: '#f3e6cc', soleil: '#fff0d8', ds: [.35, .82, .46], si: 2.3, hc: '#fff3e0', hs: '#a98862', hi: 1.25, expo: .98, brouil: '#efe1c4', bd: .014, lueur: 0, brume: 0, et: 0, loin: '#ffffff', env: .55, studio: 1 },
+  soir: { vo: '#86704e', haut: '#35596a', bas: '#f1bd84', soleil: '#ffab5e', ds: [-.6, .34, .66], si: 3.2, hc: '#b9cbe0', hs: '#5a4a2a', hi: 1.0, expo: 1.0, brouil: '#cdae8c', bd: .013, lueur: .55, brume: .2, et: 0, loin: '#b79f7c', env: .5, studio: 0 },
+  nuit: { vo: '#18343d', haut: '#04101a', bas: '#1d3d45', soleil: '#9dbbe8', ds: [-.45, .62, .62], si: 1.7, hc: '#5f8cb0', hs: '#16241a', hi: 1.15, expo: 1.3, brouil: '#112a30', bd: .022, lueur: 1.7, brume: .12, et: 1, loin: '#28434c', env: .14, studio: 0 }
+};
+const AC = {}; for (const k in AMB) { const a = AMB[k], o = AC[k] = {}; for (const c in a) o[c] = typeof a[c] === 'string' ? new T3.Color(a[c]) : Array.isArray(a[c]) ? V3(...a[c]).normalize() : a[c]; }
+
+const Scene3D = {
+  taille: 9, tailleCam: 9, usage: 'atelier', film: false, pret: false, qualite: 2,
+
+  init(canvas, film) {
+    this.film = film;
+    const r = this.r = new T3.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
+    const petit = !film && innerWidth < 700; if (petit) this.qualite = 1;
+    this.dpr = Math.min(devicePixelRatio || 1, petit ? 1.3 : 1.75);
+    r.setPixelRatio(this.dpr); r.shadowMap.enabled = true; r.shadowMap.type = T3.PCFSoftShadowMap;
+    r.toneMapping = T3.ACESFilmicToneMapping; r.outputColorSpace = T3.SRGBColorSpace;
+    const sc = this.sc = new T3.Scene(); sc.fog = new T3.FogExp2(0xcccccc, .02);
+    this.cam = new T3.PerspectiveCamera(30, 1, .05, 220); sc.add(this.cam);
+
+    const T0 = performance.now(), chrono = n => this.film && console.log('chrono ' + n + ' ' + Math.round(performance.now() - T0));
+    const bt = this.tex = bois(), bout = boisDeBout(), couv = couverture();
+    chrono('bois'); const lueur = this.lueurTex();
+    this.mats = {
+      bois: new T3.MeshStandardMaterial({ map: bt.map, roughnessMap: bt.rough, normalMap: bt.normal, normalScale: new T3.Vector2(.8, .8), vertexColors: true, roughness: 1 }),
+      bout: new T3.MeshStandardMaterial({ map: bout, roughness: .85, vertexColors: true }),
+      creme: new T3.MeshStandardMaterial({ color: 0xe8ddc2, roughness: .55, vertexColors: true }),
+      toit: new T3.MeshStandardMaterial({ map: couv.map, normalMap: couv.normal, roughness: .9, vertexColors: true }),
+      metal: new T3.MeshStandardMaterial({ color: 0x2b302e, roughness: .38, metalness: .8, vertexColors: true }),
+      verre: new T3.MeshStandardMaterial({ color: 0x223238, roughness: .04, metalness: .5, transparent: true, opacity: .3, depthWrite: false, emissive: 0xffffff, emissiveMap: lueur, emissiveIntensity: 1, vertexColors: true })
+    };
+    this.groupe = new T3.Group(); sc.add(this.groupe);
+    this.fusion = new Fusion(this.groupe, this.mats);
+
+    this.ciel = ciel(); sc.add(this.ciel.m);
+    const envSc = new T3.Scene(), env = ciel(); envSc.add(env.m);
+    env.u.haut.value.set('#7fa4c4'); env.u.bas.value.set('#f2e4cc'); env.u.soleil.value.set('#ffd9a8'); env.u.dirSoleil.value.set(.5, .5, .6);
+    const solEnv = new T3.Mesh(new T3.CircleGeometry(60, 24), new T3.MeshBasicMaterial({ color: 0x4d4a30 })); solEnv.rotation.x = -Math.PI / 2; solEnv.position.y = -1.5; envSc.add(solEnv);
+    const pm = new T3.PMREMGenerator(r); sc.environment = pm.fromScene(envSc, .02).texture; pm.dispose();
+
+    this.soleil = new T3.DirectionalLight(0xffffff, 3); const s = this.soleil.shadow;
+    this.soleil.castShadow = true; s.mapSize.set(petit ? 1024 : 2048, petit ? 1024 : 2048); Object.assign(s.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 40 }); s.bias = -.0004; s.normalBias = .018; s.radius = 3;
+    sc.add(this.soleil, this.soleil.target);
+    this.hemi = new T3.HemisphereLight(0xffffff, 0x444444, 1); sc.add(this.hemi);
+    this.lampe = new T3.PointLight(0xffa94d, 0, 4.5, 1.6); sc.add(this.lampe);
+    this.halo = new T3.PointLight(0xffa04a, 0, 4, 1.8); sc.add(this.halo);
+
+    chrono('env');
+    /* Sol */
+    const st = sol(); st.repeat.set(34, 34);
+    const solG = new T3.Mesh(new T3.CircleGeometry(80, 64), new T3.MeshStandardMaterial({ map: st, roughness: 1, color: 0xc9d2a8 }));
+    solG.rotation.x = -Math.PI / 2; solG.receiveShadow = true; sc.add(solG);
+    const sc2 = solClair(bt); sc2.repeat.set(13, 13);
+    this.studio = new T3.Mesh(new T3.CircleGeometry(88, 64), new T3.MeshStandardMaterial({ map: sc2, roughness: .8, transparent: true, opacity: 0, depthWrite: false }));
+    this.studio.rotation.x = -Math.PI / 2; this.studio.position.y = .006; this.studio.receiveShadow = true; this.studio.renderOrder = 1; sc.add(this.studio);
+    this.ombre = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({ alphaMap: ombreDouce(), color: 0x0c0a04, transparent: true, opacity: .55, depthWrite: false }));
+    this.ombre.rotation.x = -Math.PI / 2; this.ombre.position.y = .012; this.ombre.renderOrder = 2; sc.add(this.ombre);
+    const tl = tache(256, [[0, 'rgba(255,176,84,.9)'], [.35, 'rgba(255,160,70,.3)'], [1, 'rgba(255,150,60,0)']]);
+    this.flaque = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({ map: tl, transparent: true, opacity: 0, depthWrite: false, blending: T3.AdditiveBlending, fog: false }));
+    this.flaque.rotation.x = -Math.PI / 2; this.flaque.position.y = .13; this.flaque.renderOrder = 3; sc.add(this.flaque);
+    this.aura = new T3.Sprite(new T3.SpriteMaterial({ map: tl, transparent: true, opacity: 0, depthWrite: false, blending: T3.AdditiveBlending, fog: false })); this.aura.renderOrder = 5; sc.add(this.aura);
+
+    chrono('sol'); const tel = innerWidth < 700; this.herbe = herbe(tel ? 7000 : 17000); sc.add(this.herbe.im);
+    this.jardin = new T3.Group(); sc.add(this.jardin);
+    this.vert = jardinVolume(tel); this.jardin.add(this.vert.g);
+    this.cloture = cloture(bt.map); this.jardin.add(this.cloture.g);
+    this.terrasse = terrasse(bt.map); this.jardin.add(this.terrasse);
+    this.massifs = [massif(this.vert.map, this.vert.u, 301, 1.6), massif(this.vert.map, this.vert.u, 307, 1.5), massif(this.vert.map, this.vert.u, 311, 2.4)];
+    this.jardin.add(...this.massifs);
+    /* pas japonais devant la porte */
+    const pierre = new T3.MeshStandardMaterial({ color: 0x9c9788, roughness: .95 });
+    this.pas = new T3.Group(); graine = 77;
+    for (let i = 0; i < 5; i++) { const m = bloc(this.pas, pierre, [entre(.5, .66), .05, entre(.32, .4)], [entre(-.08, .08) + i * .05, .02, i * .56], [0, entre(-.2, .2), 0], .024); m.castShadow = false; }
+    this.jardin.add(this.pas);
+
+    chrono('plantes');
+    /* Lointains */
+    this.loin = new T3.Group(); this.loinMats = [];
+    { const t = lointain(); t.repeat.set(3, 1);
+      const m = new T3.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: T3.BackSide, fog: false });
+      const c = new T3.Mesh(new T3.CylinderGeometry(58, 58, 11, 96, 1, true), m); c.position.y = 5.2; c.renderOrder = -6; this.loin.add(c); this.loinMats.push(m); }
+    sc.add(this.loin);
+    this.brume = brume(); sc.add(this.brume.g);
+
+    chrono('lointains'); this.velo = velo(); this.salon = salon(bt.map); this.objets = new T3.Group(); this.objets.add(this.velo, this.salon); sc.add(this.objets);
+    this.hangar = hangar(bt.map); sc.add(this.hangar);
+    this.camion = camion(); sc.add(this.camion.g);
+    { const o = new T3.Mesh(new T3.PlaneGeometry(8.6, 3.9), this.ombre.material.clone()); o.material.opacity = .95; o.rotation.x = -Math.PI / 2; o.position.set(.3, .016, 0); o.renderOrder = 2; this.camion.g.add(o); }
+    this.route = new T3.Mesh(new T3.PlaneGeometry(44, 3.2), new T3.MeshStandardMaterial({ color: 0x8d8371, roughness: 1 })); this.route.rotation.x = -Math.PI / 2; this.route.position.y = .016; this.route.receiveShadow = true; sc.add(this.route);
+    /* palette et sangles */
+    this.palette = new T3.Group(); sc.add(this.palette);
+    this.meubles = new T3.Group(); this.groupe.add(this.meubles);
+    this.titre = new T3.Mesh(new T3.PlaneGeometry(1, 1), new T3.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, fog: false }));
+    this.titre.renderOrder = 2; this.titre.visible = false; this.cam.add(this.titre);
+    chrono('objets'); this.construire(this.taille); chrono('abri');
+    this.pret = true;
+  },
+
+  lueurTex() {
+    const c = toile(256, 256), g = c.getContext('2d');
+    const d = g.createLinearGradient(0, 0, 0, 256); d.addColorStop(0, '#8a4a18'); d.addColorStop(.45, '#f2a345'); d.addColorStop(1, '#a95a1e'); g.fillStyle = d; g.fillRect(0, 0, 256, 256);
+    const r = g.createRadialGradient(150, 100, 0, 150, 100, 170); r.addColorStop(0, 'rgba(255,230,170,.95)'); r.addColorStop(1, 'rgba(255,200,120,0)'); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+    return texture(c, true, false);
+  },
+
+  construire(s) {
+    const A = this.A = construire(s); rangerPalette(A); eclater(A);
+    this.fusion.charger(A);
+    this.cle = '';
+    this.herbe.u.uEmprise.value.set(0, 0, A.L / 2 + .14, A.D / 2 + .14);
+    this.pas.position.set(A.xp, 0, A.D / 2 + .55);
+    const tx = Math.min(-A.L / 2 + .1, -1.6);
+    this.terrasse.position.set(tx, 0, A.D / 2 + 1.45); this.herbe.u.uDeck.value.set(tx, A.D / 2 + 1.45, 1.18, .93);
+    const [mg, md, mf] = this.massifs;
+    mg.position.set(-A.L / 2 - .55, 0, -A.D / 2 + .2); mg.rotation.y = Math.PI / 2;
+    md.position.set(A.L / 2 + .65, 0, -.1); md.rotation.y = Math.PI / 2;
+    mf.position.set(.6, 0, -6.6);
+    this.velo.position.set(-A.L / 2 - .95, .02, -.25); this.velo.rotation.set(-.06, .08, 0);
+    this.salon.position.set(-A.L / 2 + .1, 0, A.D / 2 + 1.45); this.salon.rotation.y = .12;
+    /* palette */
+    for (const m of [...this.palette.children]) { this.palette.remove(m); m.geometry.dispose(); }
+    const P = A.pal, b = this.boisPal || (this.boisPal = new T3.MeshStandardMaterial({ map: this.tex.map, color: 0xb59a76, roughness: .85 }));
+    const sangle = this.sangle || (this.sangle = new T3.MeshStandardMaterial({ color: 0x1f4a3c, roughness: .5 }));
+    for (let i = 0; i < 9; i++) bloc(this.palette, b, [P.L + .1, .022, .11], [0, .158, -P.l / 2 + .01 + i * (P.l - .02) / 8], null, .004);
+    for (let i = 0; i < 5; i++) { const x = -P.L / 2 + i * P.L / 4; for (const z of [-P.l / 2, 0, P.l / 2]) bloc(this.palette, b, [.12, .09, .1], [x, .1, z]); bloc(this.palette, b, [.12, .03, P.l + .1], [x, .042, 0]); }
+    this.sangles = [];
+    for (const x of [-P.L * .3, P.L * .3]) { const h = P.h - .17; for (const z of [-P.l / 2 - .012, P.l / 2 + .012]) this.sangles.push(bloc(this.palette, sangle, [.07, h, .006], [x, .17 + h / 2, z])); this.sangles.push(bloc(this.palette, sangle, [.07, .006, P.l + .03], [x, P.h + .004, 0])); }
+    this.poserMeubles();
+  },
+  poserMeubles() {
+    for (const m of [...this.meubles.children]) { this.meubles.remove(m); m.traverse(o => o.geometry && o.geometry.dispose()); }
+    this.meubles.add(interieur(this.usage, this.A.L, this.A.D, this.tex.map));
+  },
+  setTaille(s) { this.taille = s; this.construire(s); },
+  setUsage(u) { this.usage = u; this.poserMeubles(); },
+
+  peindreTitre(lignes) {
+    const cle = lignes.join('|'); if (cle === this.cleTitre) return; this.cleTitre = cle;
+    const c = toile(8, 8), g = c.getContext('2d'), F = 300; g.font = `${F}px Gloock`;
+    const w = Math.ceil(Math.max(...lignes.map(l => g.measureText(l).width))) + 60, h = Math.ceil(lignes.length * F * .98 + F * .3);
+    const k = Math.min(1, 4000 / Math.max(w, h)); c.width = w * k; c.height = h * k; g.scale(k, k);
+    g.font = `${F}px Gloock`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.fillStyle = '#f8efdc'; g.shadowColor = 'rgba(10,30,30,.35)'; g.shadowBlur = 40;
+    lignes.forEach((l, i) => g.fillText(l, w / 2, F * .9 + i * F * .98));
+    const m = this.titre.material; if (m.map) m.map.dispose(); m.map = texture(c, true, false); m.map.generateMipmaps = true; m.needsUpdate = true; this.titreRatio = h / w;
+  },
+
+  taillerFenetre(w, h) { this.W = w; this.H = h; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cleTitre = ''; },
+
+  /* Distance et décalage pour que les coins tiennent dans le cadre voulu */
+  cadrer(vue) {
+    const W = this.W, H = this.H, f = H / 2 / Math.tan(vue.fov * Math.PI / 360);
+    const dir = V3(Math.sin(vue.az) * Math.cos(vue.el), Math.sin(vue.el), Math.cos(vue.az) * Math.cos(vue.el));
+    const d0 = dir.clone(), droite = V3(0, 1, 0).cross(d0).normalize(), haut = d0.clone().cross(droite);
+    const R = vue.rect, rw = R[2], rh = R[3];
+    let d = 14, mx = 0, my = 0;
+    const [x0, y0, z0, x1, y1, z1] = vue.boite, c = vue.cible;
+    for (let it = 0; it < 7; it++) {
+      let a = 1e9, b = -1e9, e = 1e9, g = -1e9;
+      for (let i = 0; i < 8; i++) {
+        const p = V3(i & 1 ? x1 : x0, i & 2 ? y1 : y0, i & 4 ? z1 : z0).sub(c);
+        const prof = d - p.dot(d0); const sx = p.dot(droite) / Math.max(prof, .5) * f, sy = -p.dot(haut) / Math.max(prof, .5) * f;
+        a = Math.min(a, sx); b = Math.max(b, sx); e = Math.min(e, sy); g = Math.max(g, sy);
+      }
+      mx = (a + b) / 2; my = (e + g) / 2;
+      d *= Math.max((b - a) / rw, (g - e) / rh);
+      d = borne(d, 1.5, 34);
+    }
+    return { pos: c.clone().addScaledVector(dir, d), vise: c.clone(), fov: vue.fov, ox: W / 2 + mx - (R[0] + R[2] / 2), oy: H / 2 + my - (R[1] + R[3] / 2), az: vue.az, el: vue.el, d };
+  },
+
+  boiteAbri(s, marge = 0) { const D = largeurDe(s), L = s / D; return [-L / 2 - .28 - marge, 0, -D / 2 - .25, L / 2 + .28 + marge, BASE + HMUR + D * .25 + .1, D / 2 + .25]; },
+
+  /* La vue d'une scène i à son avancement p ; rect = cadre à l'écran en pixels */
+  vue(i, p, rect) {
+    const A = this.A, mob = this.W < this.H, L = A.L, D = A.D, H = BASE + HMUR + D * .25;
+    const v = { fov: 30, az: .5, el: .2, cible: V3(0, 1.15, 0), boite: this.boiteAbri(this.taille), rect, amb: 'jour', e: 0, k: 0, b: 0, porte: 0, pal: V3(0, 0, 0), camionX: null, hangar: 0, objets: 0, route: 0, dedans: 0, titre: 0, labels: 0 };
+    const spot = V3(.6, 0, -(D / 2 + A.pal.l / 2 + 1.5));
+    if (i === 0) { Object.assign(v, { fov: 32, az: mob ? .5 : .56, el: .055, amb: 'aube', titre: 1 }); v.cible.set(0, 1.05, 0); }
+    else if (i === 1) {
+      const s = this.tailleCam, bo = this.boiteAbri(s);
+      Object.assign(v, { az: mob ? .42 : .5, el: .25, objets: 1 });
+      v.boite = [bo[0] - 1.45, 0, bo[2], bo[3] + .25, bo[4], bo[5] + (mob ? 1.1 : 1.5)];
+      v.cible.set((v.boite[0] + v.boite[3]) / 2, 1, .4);
+    } else if (i === 2) {
+      const e = lisse(borne(p / .42)), k = lisse(borne((p - .56) / .36));
+      Object.assign(v, { az: .62 - .2 * p, el: .27 + .1 * k, amb: 'bois', e, k });
+      const P = A.pal, bo = this.boiteAbri(this.taille);
+      const ecl = [-L / 2 - 1.0, 0, -D / 2 - 1.3, L / 2 + 1.0, H + 3.2, D / 2 + 1.5];
+      const tas = [-P.L / 2 - .15, 0, -P.l / 2 - .2, P.L / 2 + .15, P.h + .35, P.l / 2 + .2];
+      v.boite = bo.map((q, n) => mel(mel(q, ecl[n], e), tas[n], k));
+      v.cible.set(0, (v.boite[1] + v.boite[4]) / 2, 0); v.labels = e > .6 ? 1 : 0;
+    } else if (i === 3) {
+      const t = lisse(borne((p - .38) / .4)), pose = lisse(borne((p - .8) / .14));
+      const rz = D / 2 + 4.9, depart = V3(-21, 0, 1.3), arrive = V3(spot.x, .93, rz);
+      const x = mel(depart.x, arrive.x, t);
+      if (p < .38) v.pal.copy(depart).setY(0);
+      else {
+        const sur = lisse(borne((p - .38) / .07));
+        v.pal.set(x, mel(0, .93, sur) + Math.sin(sur * Math.PI) * .25, mel(depart.z, rz, sur));
+        if (pose > 0) v.pal.set(mel(arrive.x, spot.x, pose), mel(.93, 0, pose) + Math.sin(pose * Math.PI) * .8, mel(arrive.z, spot.z, pose));
+      }
+      v.camionX = p < .84 ? mel(depart.x, arrive.x, t) + .65 : p > .965 ? null : arrive.x + .65 + 24 * Math.pow(borne((p - .84) / .125), 2);
+      /* le camion arrive de loin au dernier moment : il ne masque pas la palette à l'arrêt */
+      if (p < .38) v.camionX = p < .27 ? null : depart.x + .65 - 24 * (1 - lisse(borne((p - .27) / .11)));
+      v.hangar = p < .62 ? 1 : 0; v.route = 1; v.k = 1;
+      Object.assign(v, { az: mel(.34, .62, lisse(borne(p))), el: .2 });
+      const P = A.pal, q = v.pal, roule = lisse(borne((p - .3) / .1)) * (1 - lisse(borne((p - .82) / .14)));
+      const serre = [q.x - P.L / 2 - .3, q.y, q.z - .9, q.x + P.L / 2 + .3, q.y + P.h + .6, q.z + .9];
+      const large = [q.x - 3, 0, q.z - 1.2, q.x + 4.3, 2.8, q.z + 1.2];
+      v.boite = serre.map((s, n) => mel(s, large[n], roule));
+      { const fin = lisse(borne((p - .86) / .1)); v.el = mel(v.el, .34, fin); v.az = mel(v.az, .5, fin); }
+      v.cible.set((v.boite[0] + v.boite[3]) / 2, (v.boite[1] + v.boite[4]) / 2 + .1, (v.boite[2] + v.boite[5]) / 2);
+    } else if (i === 4) {
+      const u = borne(p);
+      Object.assign(v, { az: .55 - 1.35 * Math.sin(u * Math.PI), el: .3 - .12 * u + .14 * Math.sin(u * Math.PI), k: 1, b: borne(u / .96), pal: spot.clone(), amb: 'jour' });
+      const fin = lisse(borne((u - .55) / .45)), bo = this.boiteAbri(this.taille), P = A.pal;
+      const large = [Math.min(bo[0], spot.x - P.L / 2), 0, spot.z - .5, Math.max(bo[3], spot.x + P.L / 2), bo[4] + .5, bo[5]];
+      v.boite = large.map((q, n) => mel(q, bo[n], fin));
+      v.cible.set((v.boite[0] + v.boite[3]) / 2, 1.0, (v.boite[2] + v.boite[5]) / 2);
+    } else if (i === 5) {
+      const q = lisse(borne(p / .55));
+      Object.assign(v, { az: mel(.3, .02, q), el: mel(.12, .05, q), k: 1, b: 1, pal: spot.clone(), amb: 'soir', porte: lisse(borne(p / .2)), dedans: lisse(borne((p - .06) / .34)) });
+      v.cible.set(0, 1.1, 0);
+    } else if (i === 6) {
+      Object.assign(v, { az: -.62 + .16 * p, el: .15, k: 1, b: 1, pal: spot.clone(), amb: 'soir' }); v.cible.set(0, 1.1, 0);
+    } else {
+      Object.assign(v, { fov: 32, az: mob ? .4 : .46, el: .07, k: 1, b: 1, pal: spot.clone(), amb: 'nuit' }); v.cible.set(0, 1.1, 0);
+    }
+    return v;
+  },
+
+  /* Point de vue intérieur : depuis le seuil, vers le fond */
+  dedans(rect) {
+    const A = this.A, pos = V3(Math.min(A.L / 2 - .2, A.xp + 1.75), 1.66, A.D / 2 - .1), vise = this.W < this.H ? V3(-A.L * .16, 1.12, -A.D * .42) : V3(-A.L * .13, 1.0, -A.D * .4);
+    const fov = this.W < this.H ? 88 : 72;
+    return { pos, vise, fov, ox: this.W / 2 - (rect[0] + rect[2] / 2), oy: this.H / 2 - (rect[1] + rect[3] / 2) };
+  },
+
+  /* e = { a: vue, b: vue|null, t: mélange, temps } */
+  dessiner(e) {
+    const W = this.W, H = this.H, A = this.A, a = e.a, b = e.b || e.a, t = e.b ? e.t : 0;
+    const M = (x, y) => mel(x, y, t);
+    const porte = a.dedans && !b.dedans ? a.porte * (1 - lisse(borne((t - .65) / .35))) : M(a.porte, b.porte), dedans = M(a.dedans, b.dedans);
+    let c;
+    const resoudre = (v) => {
+      const dehors = this.cadrer(v);
+      if (!v.dedans) return dehors;
+      const d = this.dedans(v.rect), q = v.dedans, seuil = V3(A.xp, 1.45, A.D / 2 + 1.35), devant = V3(A.xp, 1.2, 0);
+      const porteP = V3(A.xp, 1.5, A.D / 2 - .16);
+      const x = lisse(borne(q / .55)), y = lisse(borne((q - .55) / .28)), z = lisse(borne((q - .83) / .17));
+      const pos = dehors.pos.clone().lerp(seuil, x).lerp(porteP, y).lerp(d.pos, z), vise = dehors.vise.clone().lerp(devant, x).lerp(d.vise, lisse(borne((q - .8) / .2)));
+      return { pos, vise, fov: mel(dehors.fov, d.fov, q), ox: mel(dehors.ox, d.ox, q), oy: mel(dehors.oy, d.oy, q), dedansPur: q };
+    };
+    const ca = resoudre(a);
+    if (t === 0) c = ca;
+    else {
+      const cb = resoudre(b);
+      if (ca.dedansPur > .5 || cb.dedansPur > .5) {
+        const seuil = V3(A.xp, 1.45, A.D / 2 + 1.35), porteP = V3(A.xp, 1.5, A.D / 2 - .16);
+        const sort = ca.dedansPur > .5, u = sort ? t : 1 - t, dans = sort ? ca : cb, hors = sort ? cb : ca;
+        const x = lisse(borne(u / .2)), y = lisse(borne((u - .2) / .25)), z = lisse(borne((u - .45) / .55));
+        c = { pos: dans.pos.clone().lerp(porteP, x).lerp(seuil, y).lerp(hors.pos, z), vise: dans.vise.clone().lerp(V3(A.xp, 1.2, 0), x).lerp(hors.vise, z), fov: M(ca.fov, cb.fov), ox: M(ca.ox, cb.ox), oy: M(ca.oy, cb.oy) };
+      } else {
+        const sa = new T3.Spherical().setFromVector3(ca.pos.clone().sub(ca.vise)), sb = new T3.Spherical().setFromVector3(cb.pos.clone().sub(cb.vise));
+        let dth = sb.theta - sa.theta; dth = Math.atan2(Math.sin(dth), Math.cos(dth));
+        const vise = ca.vise.clone().lerp(cb.vise, t);
+        const pos = V3(0, 0, 0).setFromSpherical(new T3.Spherical(M(sa.radius, sb.radius), M(sa.phi, sb.phi), sa.theta + dth * t)).add(vise);
+        c = { pos, vise, fov: M(ca.fov, cb.fov), ox: M(ca.ox, cb.ox), oy: M(ca.oy, cb.oy) };
+      }
+    }
+    const cam = this.cam; cam.position.copy(c.pos); cam.lookAt(c.vise); cam.fov = c.fov; cam.near = .05;
+    cam.setViewOffset(W, H, c.ox, c.oy, W, H); cam.updateMatrixWorld(); if (this.vert) this.vert.u.uSujet.value = c.pos.distanceTo(c.vise);
+    this.camInfo = c;
+
+    /* Ambiance */
+    const x = AC[a.amb], y = AC[b.amb];
+    const col = (cible, n) => cible.copy(x[n]).lerp(y[n], t);
+    const num = (n) => mel(x[n], y[n], t);
+    col(this.ciel.u.haut.value, 'haut'); col(this.ciel.u.bas.value, 'bas'); col(this.ciel.u.soleil.value, 'soleil').multiplyScalar(.55);
+    const ds = x.ds.clone().lerp(y.ds, t).normalize(); this.ciel.u.dirSoleil.value.copy(ds); this.ciel.u.etoiles.value = num('et');
+    this.ciel.m.position.copy(c.pos);
+    const focus = c.vise;
+    col(this.soleil.color, 'soleil'); this.soleil.intensity = num('si');
+    this.soleil.position.copy(ds).multiplyScalar(18).add(focus); this.soleil.target.position.copy(focus);
+    col(this.hemi.color, 'hc'); col(this.hemi.groundColor, 'hs'); this.hemi.intensity = num('hi');
+    col(this.sc.fog.color, 'brouil'); this.sc.fog.density = num('bd') * 1.45;
+    this.r.toneMappingExposure = num('expo');
+    const studio = num('studio'), env = num('env');
+    for (const k in this.mats) this.mats[k].envMapIntensity = env * (k === 'verre' ? 2.5 : k === 'metal' ? 1.5 : 1);
+    this.studio.material.opacity = studio; this.studio.visible = studio > .01;
+    this.herbe.u.uPlat.value = 1 - studio; this.herbe.im.visible = studio < .99; this.herbe.u.uTemps.value = this.film ? 0 : e.temps;
+    this.jardin.visible = studio < .5;
+    col(this.vert.u.uVoile.value, 'vo');
+    this.vert.u.uForce.value = a.amb === 'nuit' || b.amb === 'nuit' ? mel(.72, .5, M(x === AC.nuit ? 1 : 0, y === AC.nuit ? 1 : 0)) : .72;
+    { const pn = this.cloture.pans, cp = c.pos; pn.droite.visible = cp.x < 8.4; pn.gauche.visible = cp.x > -8.4; pn.fond.visible = cp.z > -7; }
+    for (const m of this.loinMats) { m.opacity = 1 - studio; col(m.color, 'loin'); }
+    this.loin.visible = studio < .99; this.loin.position.set(focus.x, 0, focus.z);
+    this.brume.mat.opacity = num('brume') * .55; this.brume.g.visible = this.brume.mat.opacity > .01; col(this.brume.mat.color, 'brouil').lerp(BLANC, .25); this.brume.g.position.set(focus.x, 0, focus.z);
+
+    /* Pièces */
+    const E = M(a.e, b.e), K = M(a.k, b.k), B = M(a.b, b.b);
+    const pal = a.pal.clone().lerp(b.pal, t);
+    /* quand le défilement s'arrête, la pièce en l'air finit de se poser */
+    if (this.film) this.repos = 1; else { const bouge = Math.abs(B - (this.bAvant ?? B)) > 2e-5; this.repos = borne((this.repos || 0) + (bouge ? -.12 : .05)); this.bAvant = B; }
+    const repos = B > 0 && B < 1 ? lisse(this.repos) : 0;
+    const cle = [repos, E, K, B, pal.x, pal.y, pal.z, porte].map(n => n.toFixed(4)).join();
+    if (cle !== this.cle) {
+      this.cle = cle;
+      const tmp = V3(0, 0, 0), haut = V3(0, 0, 0), depart = V3(0, 0, 0), qa = new T3.Quaternion(), ax = V3(0, 1, 0), ch = A.charniere;
+      /* la pile descend sur sa palette à mesure qu'elle se vide */
+      let creux = 0;
+      if (B > 0 && K > .99) { let bas = 9, sol = 9; for (const p of A.pieces) { const y = p.posPal.y; if (y < sol) sol = y; if (B * 1.04 < p.ordre && y < bas) bas = y; } creux = bas < 9 ? bas - sol : 0; this.creux = creux = (this.film ? creux : mel(this.creux ?? creux, creux, .25)); }
+      this.fusion.composer((p, pos, q) => {
+        pos.copy(p.pos); q.copy(p.q);
+        if (p.porte && porte > 0) { qa.setFromAxisAngle(ax, -porte * 1.95); pos.x -= ch.x; pos.z -= ch.z; pos.applyQuaternion(qa); pos.x += ch.x; pos.z += ch.z; q.premultiply(qa); }
+        if (E > 0) { const d = (p.n * 37 % 97) / 97 * .25, f = lisse(borne((E - d) / .75)); pos.lerp(p.posE, f); }
+        if (K > 0) {
+          const d = (p.cat === 'plancher' ? 0 : p.cat === 'murs' ? .12 : p.cat === 'pignons' || p.cat === 'baies' ? .26 : .34) + (p.n * 53 % 89) / 89 * .06;
+          let f = B > 0 ? K : lisse(borne((K - d) / .55));
+          if (B > 0 && K > .99) {
+            const v0 = (B * 1.04 - p.ordre) / .016, u = v0 > 0 ? borne(v0 + repos) : 0;
+            if (u >= 1) return;
+            depart.copy(p.posPal).add(pal); depart.y -= creux;
+            if (u <= 0) { pos.copy(depart); q.copy(p.qPal); return; }
+            haut.copy(pos); haut.y += .5;
+            if (u < .55) { const m = lisse(u / .55), fin = q.clone(); pos.copy(depart).lerp(haut, m); pos.y += Math.sin(m * Math.PI) * .8; q.copy(fin); }
+            else pos.lerpVectors(haut, pos.clone(), lisse((u - .55) / .45));
+            return;
+          }
+          if (f > 0) { tmp.copy(p.posPal).add(pal); pos.lerp(tmp, f); pos.y += Math.sin(f * Math.PI) * (B > 0 ? .9 : .25); q.slerp(p.qPal, f); }
+        }
+      });
+    }
+    const monte = K > .5 ? B : 1, dehorsTas = (1 - E) * (K > .5 ? borne(B / .2) : 1 - K);
+    this.ombre.scale.set((A.L + .7) * 1.75, (A.D + .7) * 1.85, 1); this.ombre.material.opacity = .82 * dehorsTas * (1 - studio * .5);
+    this.palette.visible = (K > .05 && B < .985); this.palette.position.copy(pal); this.palette.scale.setScalar(a.k === 1 || b.k === 1 ? 1 : lisse(K * 2));
+    const sang = B <= .001 && K > .97; for (const s of this.sangles) s.visible = sang;
+    this.meubles.visible = E < .01 && monte > .99;
+    const fini = E < .01 && monte > .99 && (K < .5 || B > .99);
+
+    /* Lumières de la maison */
+    const lu = num('lueur') * (fini ? 1 : 0);
+    const dd = Math.max(dedans, 0);
+    this.mats.verre.emissiveIntensity = lu * .95 * (1 - borne(dd * 2)); this.mats.verre.opacity = mel(.3 + Math.min(.6, lu * .5), .08, borne(dd * 2));
+    const f0 = A.fen.find(f => f.mur === 'face');
+    this.lampe.position.set(f0 ? f0.x * .4 : 0, 1.75, 0); this.lampe.intensity = fini ? Math.max(lu * 3.2, dd * (this.usage === 'bureau' ? .8 : 1) * Math.min(5.5, 1.6 + A.L * .85)) : 0;
+    this.lampe.color.set(0xffa94d);
+    if (dd > .01 && fini) {
+      const U = { atelier: { hc: 0xfff0d6, hs: 0x8a6a44, hi: 1.5, s: 0xffd9a0, si: 3.6, expo: 1.08, l: 0xffe2b0, li: 1.1 },
+        bureau: { hc: 0x33507a, hs: 0x10131f, hi: .7, s: 0x5570b8, si: .9, expo: .92, l: 0xffa24e, li: .55 },
+        rangement: { hc: 0xdcecff, hs: 0x6d747a, hi: 2.0, s: 0xf2f7ff, si: 3.0, expo: 1.05, l: 0xdbe8ff, li: .7 } }[this.usage];
+      const m = borne(dd * 1.4), tmp = this._tmp || (this._tmp = new T3.Color());
+      this.hemi.color.lerp(tmp.set(U.hc), m); this.hemi.groundColor.lerp(tmp.set(U.hs), m); this.hemi.intensity = mel(this.hemi.intensity, U.hi, m);
+      this.soleil.color.lerp(tmp.set(U.s), m); this.soleil.intensity = mel(this.soleil.intensity, U.si, m); this.r.toneMappingExposure = mel(this.r.toneMappingExposure, U.expo, m);
+      this.lampe.color.lerp(tmp.set(U.l), m); this.lampe.intensity *= mel(1, U.li, m);
+    }
+    const fx = f0 ? f0.x : A.xp;
+    this.halo.position.set(fx, 1.2, A.D / 2 + .45); this.halo.intensity = lu * .55 * (1 - dd);
+    this.flaque.position.set(fx, .14, A.D / 2 + .85); this.flaque.scale.set(2.8, 2.0, 1); this.flaque.material.opacity = Math.min(.55, lu * .28) * (1 - dd);
+    this.aura.position.set(fx, 1.3, A.D / 2 + .12); this.aura.scale.set(2.2, 1.7, 1); this.aura.material.opacity = Math.min(.5, lu * .26) * (1 - dd);
+
+    /* Objets de scène */
+    const ob = M(a.objets, b.objets); this.objets.visible = ob > .5;
+    const hg = t < .5 ? a.hangar : b.hangar; this.hangar.visible = !!hg; this.hangar.position.set(-21, 0, .2);
+    const rt = t < .5 ? a.route : b.route; this.route.visible = !!rt; this.route.position.set(-8, .016, A.D / 2 + 4.9);
+    this.herbe.u.uRoute.value = rt ? this.route.position.z : -99;
+    const cx = t < .5 ? a.camionX : b.camionX; this.camion.g.visible = cx !== null;
+    if (cx !== null) { this.camion.g.position.set(cx, 0, A.D / 2 + 4.9); for (const r of this.camion.roues) r.rotation.z = -cx / .46; }
+
+    /* Titre géant derrière l'abri */
+    const ti = /sanstitre/.test(location.search) ? 0 : M(a.titre, b.titre); this.titre.visible = ti > .02;
+    if (this.titre.visible) {
+      this.peindreTitre(W < H ? ['Une pièce', 'de plus,', 'au fond', 'du jardin.'] : ['Une pièce de plus,', 'au fond du jardin.']);
+      const R = a.rect, haut = R[1], n = W < H ? 4 : 2, entete = W < 700 ? 62 : 84;
+      let w = W * (W < H ? .96 : .9), h = w * this.titreRatio;
+      const faite = this.projeter(V3(0, A.faite, 0))[1];
+      const bas = faite - (W < 700 ? 40 : 58) + h / n * .22;
+      h *= .92; w *= .92;
+      if (bas - h < entete) { h = bas - entete; w = h / this.titreRatio; }
+      const prof = cam.position.distanceTo(c.vise) + Math.max(A.L, A.D) * .75 + 1.4, wpp = 2 * prof * Math.tan(cam.fov * Math.PI / 360) / H;
+      const px = W / 2, py = bas - h / 2;
+      this.titre.position.set((px + c.ox - W / 2) * wpp, -(py + c.oy - H / 2) * wpp, -prof); this.titre.scale.set(w * wpp, h * wpp, 1);
+      this.titre.material.opacity = ti * ti * ti;
+    }
+    this.r.render(this.sc, cam);
+  },
+
+  projeter(p) { const v = p.clone().project(this.cam); return [(v.x + 1) / 2 * this.W, (1 - v.y) / 2 * this.H, v.z]; },
+  baisser() {
+    if (this.qualite <= 0) return false;
+    this.qualite--; this.dpr = this.qualite === 1 ? Math.min(this.dpr, 1.3) : 1;
+    this.r.setPixelRatio(this.dpr); this.r.setSize(this.W, this.H, false);
+    this.herbe.im.count = Math.floor(this.herbe.im.instanceMatrix.count * (this.qualite === 1 ? .7 : .45));
+    if (this.qualite === 0) { this.soleil.shadow.mapSize.set(1024, 1024); if (this.soleil.shadow.map) { this.soleil.shadow.map.dispose(); this.soleil.shadow.map = null; } }
+    return true;
+  }
+};
+const BLANC = new T3.Color(0xffffff);
+
+/* La page : position de défilement, panneaux, les deux gestes. */
+
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = document.documentElement;
+  const q = new URLSearchParams(location.search);
+  const film = q.has('film'), nu = q.has('nu');
+  const sections = $$('main > section'), cartes = sections.map(s => $('.carte', s));
+  const POIDS = [100, 140, 190, 190, 250, 160, 115, 100];
+  const fr = n => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+  let vivant = false, sale = true, tops = [], actif = -1, rects = [];
+
+  /* ---------- La taille, partout ---------- */
+  let taille = borne(parseFloat(q.get('m2')) || 9, 3, 20);
+  const demarche = s => s <= 5 ? ['En général aucune formalité', 'Jusqu’à 5 m².'] : s <= 20 ? ['Déclaration préalable', 'De 5 à 20 m², en général.'] : ['Permis de construire', 'Au-delà de 20 m².'];
+  function ecrireTaille() {
+    const D = largeurDe(taille), L = taille / D, [d1, d2] = demarche(taille);
+    const t = { m2: fr(taille) + ' m²', dims: `${L.toFixed(2).replace('.', ',')} m sur ${D.toFixed(2).replace('.', ',')} m`, prix: fr(prixDe(taille)) + ' €', dem: d1, dem2: d2 };
+    for (const k in t) $$(`[data-v="${k}"]`).forEach(e => e.textContent = t[k]);
+    for (const e of $$('#curseur, #poignee')) {
+      if (e.tagName === 'INPUT') { e.value = taille; e.style.setProperty('--f', (taille - 3) / 17); }
+      else e.setAttribute('aria-valuenow', taille);
+      e.setAttribute('aria-valuetext', `${t.m2}`);
+    }
+  }
+  let aConstruire = null;
+  function choisir(s) {
+    s = borne(Math.round(s * 2) / 2, 3, 20); if (s === taille) return;
+    taille = s; ecrireTaille();
+    if (vivant) { aConstruire = s; sale = true; }
+  }
+  $('#curseur').addEventListener('input', e => choisir(+e.target.value));
+
+  const poignee = $('#poignee'); let prise = null;
+  poignee.addEventListener('pointerdown', e => { prise = { x: e.clientX, y: e.clientY, s: taille }; poignee.setPointerCapture(e.pointerId); html.classList.add('tire'); e.preventDefault(); });
+  poignee.addEventListener('pointermove', e => { if (!prise) return; const k = 17 / Math.min(innerWidth * .62, 560); choisir(prise.s + (e.clientX - prise.x) * k); });
+  const lacher = () => { prise = null; html.classList.remove('tire'); sale = true; };
+  poignee.addEventListener('pointerup', lacher); poignee.addEventListener('pointercancel', lacher); poignee.addEventListener('lostpointercapture', lacher);
+  poignee.addEventListener('keydown', e => {
+    const pas = { ArrowRight: .5, ArrowUp: .5, ArrowLeft: -.5, ArrowDown: -.5, PageUp: 2, PageDown: -2, Home: -99, End: 99 }[e.key];
+    if (pas) { e.preventDefault(); choisir(taille + pas); }
+  });
+
+  /* ---------- Usages ---------- */
+  $$('input[name=usage]').forEach(i => i.addEventListener('change', () => {
+    $$('[data-usage]').forEach(e => e.hidden = e.dataset.usage !== i.value);
+    if (vivant) { Scene3D.setUsage(i.value); sale = true; }
+    const img = $('#fixe-usage'); if (img) img.src = `img/usage-${i.value}.jpg`;
+  }));
+  $$('details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('details').forEach(o => o !== d && (o.open = false)); }));
+  $('#devis').addEventListener('submit', e => {
+    e.preventDefault(); const f = e.target, m = $('#merci');
+    if (!f.cp.validity.valid) { m.textContent = 'Le code postal a cinq chiffres.'; f.cp.focus({ preventScroll: true }); sale = true; return; }
+    const corps = `Bonjour,\n\nJe voudrais un prix pour un abri de ${String(taille).replace('.', ',')} m², à livrer au ${f.cp.value}.\n\nMerci`;
+    location.href = `mailto:clement@axem-ia.fr?subject=${encodeURIComponent('Demande de prix, abri de jardin')}&body=${encodeURIComponent(corps)}`;
+    m.textContent = 'Votre messagerie s’ouvre avec la demande prête. Rien ne part tant que vous ne l’envoyez pas.'; sale = true;
+  });
+
+  /* ---------- Navigation ---------- */
+  const ancreDe = (i, p = .0) => Math.round(tops[i] + Math.max(0, sections[i].offsetHeight - innerHeight * (i === 7 ? 1 : .6)) * p);
+  const aller = (i, p) => { if (vivant) scrollTo({ top: ancreDe(i, p ?? [0, .35, .5, .1, .0, .0, .2, 0][i]), behavior: film ? 'auto' : 'smooth' }); else sections[i].scrollIntoView(); };
+  $$('[data-aller]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); aller(+a.dataset.aller); }));
+  cartes.forEach((c, i) => c.addEventListener('focusin', () => { if (vivant && i !== actif) scrollTo(0, ancreDe(i, .4)); }));
+
+  ecrireTaille();
+  const api = window.ABRI = { taille, progression: 0, scene: 0, camera: null, setTaille: s => choisir(s), aller, pret: false };
+  Object.defineProperty(api, 'taille', { get: () => taille, set: s => choisir(s), enumerable: true });
+
+  /* ---------- Mode vivant ? ---------- */
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches && !film && !q.has('pose');
+  const troisD = () => { try { const c = document.createElement('canvas'); return !!(window.THREE && c.getContext('webgl2')); } catch (e) { return false; } };
+  if (calme || q.has('fixe') || !troisD()) { html.classList.add('pret'); api.pret = true; return; }
+
+  vivant = true; html.classList.add('vivant'); if (film) html.classList.add('film'); if (nu) html.classList.add('nu');
+  const canvas = $('#jardin');
+
+  function mesurer() {
+    const vh = innerHeight;
+    sections.forEach((s, i) => s.style.height = Math.round(POIDS[i] / 100 * vh) + 'px');
+    tops = sections.map(s => s.offsetTop);
+    Scene3D.taillerFenetre(canvas.clientWidth, canvas.clientHeight);
+    cadres(); sale = true;
+  }
+  /* Le cadre réservé à l'objet : la place que la carte laisse libre */
+  function cadres() {
+    const W = Scene3D.W, H = Scene3D.H, mob = W < 820, tete = mob ? 64 : 92;
+    rects = cartes.map((c, i) => {
+      const b = c.getBoundingClientRect(), r = (x, y, w, h) => [x, y, w, h];
+      if (nu) return i === 0 ? r(W * .14, H * .46, W * .72, H * .4) : r(W * .07, H * .12, W * .86, H * .76);
+      if (mob) {
+        if (i === 0) return r(W * .03, H * .5, W * .94, Math.max(110, b.top - H * .5 - 10));
+        const bas = i === 4 ? b.top - 112 : i === 2 ? b.top - 14 : b.top - 12;
+        return r(W * .045, tete + (i === 1 ? 4 : 10), W * .91, Math.max(90, bas - tete - (i === 1 ? 8 : 20)));
+      }
+      const g = 28;
+      if (i === 0) return r(W * .2, H * .485, W * .6, H * .38);
+      if (i === 1) return r(b.right + g, H * .2, W - b.right - g * 2.4, H * .64);
+      if (i === 2) return r(g, tete + 20, b.left - g * 2 - 210, H - tete - 60);
+      if (i === 3) return r(W * .08, tete, W * .84, b.top - tete - 16);
+      if (i === 4) return r(W * .1, tete, W * .8, b.top - tete - 20);
+      if (i === 5) return r(W * .2, tete, W * .6, b.top - tete - 16);
+      if (i === 6) return r(g * 2, H * .3, b.left - g * 4, H * .46);
+      return r(W * .05, H * .3, b.left - W * .09, H * .52);
+    });
+  }
+
+  /* ---------- Étiquettes, poignée ---------- */
+  const etiquettes = $$('.etiquette'), traits = $('#traits');
+  function poserEtiquettes(vue, on) {
+    traits.style.display = on ? '' : 'none';
+    etiquettes.forEach(e => e.style.opacity = on ? 1 : 0);
+    if (!on) return;
+    const A = Scene3D.A, W = Scene3D.W, mob = W < 820, k = lisse(borne(vue.k * 1.0)), P = A.pal;
+    const hautM = BASE + 1.2;
+    const points = {
+      toit: V3(A.L * .25, mel(A.faite + 2.7, (P.bandes.couverture || [1, 1.1])[1], k), mel(A.D * .45, P.l * .45, k)),
+      murs: V3(mel(A.L / 2 + .75, P.L * .45, k), mel(.55 + hautM * 1.5, ((P.bandes.murs || [.4, .6])[0] + (P.bandes.murs || [.4, .6])[1]) / 2, k), mel(0, P.l * .5, k)),
+      plancher: V3(A.L * .3, mel(.2, .2, k), mel(A.D * .45, P.l * .5, k))
+    };
+    let d = '';
+    const c = rects[2], places = mob ? { toit: [c[0] + c[2] - 92, c[1] + 6], murs: [c[0] + c[2] - 96, c[1] + c[3] * .46], plancher: [c[0] + 4, c[1] + c[3] - 40] }
+      : { toit: [c[0] + c[2] + 14, c[1] + c[3] * .14], murs: [c[0] + c[2] + 14, c[1] + c[3] * .46], plancher: [c[0] + c[2] + 14, c[1] + c[3] * .82] };
+    for (const e of etiquettes) {
+      const n = e.dataset.n, [x, y] = Scene3D.projeter(points[n]), [ex, ey] = places[n];
+      const larg = e.offsetWidth, xx = borne(ex, 8, W - larg - 8);
+      e.style.transform = `translate(${xx}px,${ey}px)`;
+      const dx = x < xx ? xx : xx + larg;
+      d += `M${dx.toFixed(1)} ${(ey + 18).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0`;
+    }
+    traits.firstElementChild.setAttribute('d', d); traits.lastElementChild.setAttribute('d', d);
+  }
+  function poserPoignee(on) {
+    poignee.hidden = !on; if (!on) return;
+    const A = Scene3D.A, mob = Scene3D.W < 820;
+    const [x, y] = Scene3D.projeter(V3(A.L / 2 + .14, 1.05, A.D * .12));
+    const r = rects[1];
+    poignee.style.transform = `translate(${borne(x, 40, Scene3D.W - 40)}px,${borne(y, r[1] + 30, r[1] + r[3])}px)`;
+  }
+
+  /* ---------- Contenu qui suit l'avancement ---------- */
+  const rangs = $('#rang'), etapeM = $('#etape-montage'), livraison = $$('#etapes li'), livText = $$('[data-liv]'), jauge = $('#jauge');
+  function suivre(i, p) {
+    if (i === 3) { const k = p < .2 ? 0 : p < .38 ? 1 : p < .82 ? 2 : 3; livraison.forEach((l, n) => { l.classList.toggle('ici', n === k); l.classList.toggle('fait', n < k); }); livText.forEach(e => e.hidden = +e.dataset.liv !== k); }
+    if (i === 4) {
+      const o = borne(p / .96) * 1.07 - .035;
+      const noms = [[.12, 'Le plancher'], [.53, 'Les murs, rang par rang'], [.63, 'La porte et les fenêtres'], [.7, 'Les pignons'], [.83, 'La charpente du toit'], [.97, 'La couverture'], [9, 'Les finitions, et c’est chez vous']];
+      etapeM.textContent = noms.find(n => o < n[0])[1];
+      const r = Math.round(borne((o - .12) / .4) * NRANGS);
+      rangs.textContent = r;
+      jauge.style.transform = `scaleX(${borne(p / .96)})`;
+    }
+  }
+
+  /* ---------- Boucle ---------- */
+  let dernierY = -1, etat = null, tAvant = performance.now(), lent = [], pose = q.has('pose') ? +q.get('pose') : null;
+  function calculer() {
+    const y = scrollY, vh = innerHeight;
+    let i = 0; while (i < 7 && y >= tops[i + 1]) i++;
+    const marge = vh * .6;
+    let p = i === 7 ? 0 : borne((y - tops[i]) / Math.max(1, sections[i].offsetHeight - marge)), t = 0;
+    if (i < 7) t = borne((y - (tops[i + 1] - marge)) / marge);
+    let n = t > .5 ? i + 1 : i;
+    if (pose !== null) { i = pose; n = pose; p = +(q.get('p') || 0); t = 0; }
+    api.progression = pose !== null ? 0 : borne(y / Math.max(1, html.scrollHeight - vh)); api.scene = n;
+    if (n !== actif) {
+      actif = n; sections.forEach((s, k) => s.classList.toggle('ici', k === n));
+      html.dataset.scene = n; cadres();
+    }
+    suivre(n, n === i ? p : 0);
+    etat = { i, p, t, n };
+  }
+  function boucle(temps) {
+    requestAnimationFrame(boucle);
+    const dt = temps - tAvant; tAvant = temps;
+    if (aConstruire !== null) { Scene3D.setTaille(aConstruire); aConstruire = null; }
+    if (scrollY !== dernierY) { dernierY = scrollY; sale = true; }
+    /* la caméra rattrape la taille en douceur */
+    const cible = Math.max(taille, 6);
+    if (Math.abs(Scene3D.tailleCam - cible) > .02) { Scene3D.tailleCam = film ? cible : Scene3D.tailleCam + (cible - Scene3D.tailleCam) * Math.min(1, dt / (prise ? 420 : 160)); sale = true; }
+    if (sale) calculer();
+    if (!sale && (film || pose !== null)) return;
+    const { i, p, t, n } = etat;
+    const a = Scene3D.vue(i, p, rects[i]), b = t > 0 ? Scene3D.vue(i + 1, 0, rects[i + 1]) : null;
+    Scene3D.dessiner({ a, b, t: lisse(t), temps: temps / 1000 });
+    api.camera = Scene3D.cam;
+    if (sale) {
+      const vue = n === i ? a : b;
+      const calmeT = t === 0 || t === 1;
+      poserPoignee(n === 1 && !nu && (t < .15 || t > .85));
+      poserEtiquettes(vue, n === 2 && vue.labels && !nu && calmeT);
+      sale = false;
+    } else if (n === 1) poserPoignee(!nu && (t < .15 || t > .85));
+    /* la qualité baisse seule si c'est lent */
+    if (!film && pose === null && dt < 400 && !document.hidden) { lent.push(dt); if (lent.length === 90) { const m = lent.sort((x, y) => x - y)[45]; lent = []; if (m > 24 && Scene3D.baisser()) sale = true; } }
+  }
+  const demarrer = () => {
+    try { Scene3D.taille = taille; Scene3D.tailleCam = Math.max(taille, 6); Scene3D.init(canvas, film); }
+    catch (e) { console.warn('3D indisponible', e); vivant = false; html.classList.remove('vivant'); html.classList.add('pret'); sections.forEach(s => s.style.height = ''); return; }
+    mesurer();
+    if (pose !== null) scrollTo(0, ancreDe(pose, 0));
+    addEventListener('resize', mesurer);
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); location.search = '?fixe'; });
+    requestAnimationFrame(t => { boucle(t); html.classList.add('pret'); api.pret = true; });
+  };
+  document.fonts.load('100px Gloock').then(() => document.fonts.ready).then(demarrer, demarrer);
+})();
+
+window.__S=Scene3D;
+})();
+</script>
+</body>
+</html>
