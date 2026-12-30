@@ -4,7 +4,7 @@ const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const force={teinte:null,piece:null};
 const P=id=>{const r=Q(id).getBoundingClientRect();return{p:cl(-r.top/Math.max(1,r.height-innerHeight)),e:cl((innerHeight-r.top)/innerHeight),vu:r.bottom>0&&r.top<innerHeight}};
 const mur=A('#mur .mad'),titre=Q('#titre'),leg=Q('#legende1'),coin=Q('#coinimg'),pts=A('#coin .pt'),lame=Q('#lame'),mmv=Q('#mmv'),dit=Q('#dit'),comp=A('#compar div'),
- couches=A('#teinte .couche'),boutons=A('#choix button'),bains=A('#cuve img'),noms=A('#bainnom span'),figs=A('#pieces figure'),envies=A('#envies button'),vues=A('#vues figure'),chif=A('#chiffres .mad'),emp=A('#empile>*');
+ couches=A('#teinte .couche'),boutons=A('#choix button'),bains=A('#cuve img'),noms=A('#bainnom button'),figs=A('#pieces figure'),envies=A('#envies button'),vues=A('#vues figure'),chif=A('#chiffres .mad'),emp=A('#empile>*');
 const EP=[[19,'Les chalets de loisir en madriers commencent à 19 mm de paroi.'],[34,'À partir de 34 mm : double languette, un abri plus chaud.'],[44,'44 mm : le pavillon Hanna et l\'Andrea.'],[70,'Jusqu\'à 70 mm pour les chalets en madriers.'],[160,'160 mm : l\'élément de mur de la tiny house Johanna.']];
 /* sept lames de madrier : la nouvelle image entre en quinconce */
 function lames(k){const n=7,s=[];for(let q=0;q<n;q++){const y0=q*100/n,y1=(q+1)*100/n,u=eo(pr(k,q*.04,.5+q*.04))*100;s.push(...(q%2?[`${100-u}% ${y0}%`,`100% ${y0}%`,`100% ${y1}%`,`${100-u}% ${y1}%`,`100% ${y1}%`]:[`0% ${y0}%`,`${u}% ${y0}%`,`${u}% ${y1}%`,`0% ${y1}%`,`0% ${y1}%`]))}return`polygon(${s.join(',')})`}
@@ -46,7 +46,7 @@ let dernier=scrollY,att=false;addEventListener('scroll',()=>{if(Math.abs(scrollY
 ['click'].forEach(ev=>addEventListener(ev,()=>dernier=scrollY,true));
 /* les teintes du bain et le menu mènent au bon moment de la section */
 function aller(id,p){const s=Q(id);scrollTo({top:s.getBoundingClientRect().top+scrollY+p*(s.offsetHeight-innerHeight),behavior:calme?'auto':'smooth'})}
-noms.forEach((n,i)=>{n.setAttribute('role','button');n.tabIndex=0;const f=()=>aller('#bains',i<3?(i/3+.035)/1.12:.95);n.addEventListener('click',f);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+noms.forEach((n,i)=>n.addEventListener('click',()=>aller('#bains',i<3?(i/3+.035)/1.12:.95)));
 A('a[href="#coin"],a[href="#preuves"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();aller(a.getAttribute('href'),.8)}));
 addEventListener('resize',maj);
 window.__maj=maj;window.__force=(c,v)=>{force[c]=v;maj()};
