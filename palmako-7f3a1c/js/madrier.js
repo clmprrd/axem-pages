@@ -10,7 +10,7 @@ const EP=[[19,'Les chalets de loisir en madriers commencent à 19 mm de paroi.']
 function lames(k){const n=7,s=[];for(let q=0;q<n;q++){const y0=q*100/n,y1=(q+1)*100/n,u=eo(pr(k,q*.04,.5+q*.04))*100;s.push(...(q%2?[`${100-u}% ${y0}%`,`100% ${y0}%`,`100% ${y1}%`,`${100-u}% ${y1}%`,`100% ${y1}%`]:[`0% ${y0}%`,`${u}% ${y0}%`,`${u}% ${y1}%`,`0% ${y1}%`,`0% ${y1}%`]))}return`polygon(${s.join(',')})`}
 function maj(){const W=innerWidth,H=innerHeight,tel=W<=820;
  /* 1 : le mur s'ouvre, une lame à gauche, une à droite */
- {const{p}=P('#accueil');const ouvre=[.10,.0,.20,.04,.14,.02,.08];const depart=tel?[0,0,0,0,-66,-80,-60]:[-42,-47,-43,-48,-45,-68,-96];mur.forEach((m,i)=>{const k=io(pr(p,.03+ouvre[i]*1.4,.42+ouvre[i]*1.4));m.style.transform=`translateX(${mix(depart[i],-112,k)}%)`});
+ {const{p}=P('#accueil');const ouvre=[.10,.0,.20,.04,.14,.02,.08];const depart=tel?[0,0,0,0,-112,-112,-112]:[-42,-47,-43,-48,-45,-68,-96];mur.forEach((m,i)=>{const k=io(pr(p,.03+ouvre[i]*1.4,.42+ouvre[i]*1.4));m.style.transform=`translateX(${mix(depart[i],-112,k)}%)`});
   const t=io(pr(p,.02,.3));titre.style.transform=`translateY(${-t*H*.9}px)`;titre.style.visibility=t<1?'visible':'hidden';leg.style.visibility=p>.55?'visible':'hidden';leg.style.transform=`translateY(${(1-eo(pr(p,.55,.75)))*220}px)`;
   Q('#accueil .plein').style.transform=`scale(${1.09-.09*io(pr(p,0,.9))})`}
  /* 2 : le coin avance */
@@ -44,6 +44,10 @@ boutons.forEach(b=>b.addEventListener('click',()=>choisir('teinte',+b.dataset.i,
 /* dès qu'on refait défiler d'un écran, le défilement reprend la main */
 let dernier=scrollY,att=false;addEventListener('scroll',()=>{if(Math.abs(scrollY-dernier)>innerHeight*.35){force.teinte=force.piece=null;dernier=scrollY}if(!att){att=true;requestAnimationFrame(()=>{att=false;maj()})}},{passive:true});
 ['click'].forEach(ev=>addEventListener(ev,()=>dernier=scrollY,true));
+/* les teintes du bain et le menu mènent au bon moment de la section */
+function aller(id,p){const s=Q(id);scrollTo({top:s.getBoundingClientRect().top+scrollY+p*(s.offsetHeight-innerHeight),behavior:calme?'auto':'smooth'})}
+noms.forEach((n,i)=>{n.setAttribute('role','button');n.tabIndex=0;const f=()=>aller('#bains',i<3?(i/3+.035)/1.12:.95);n.addEventListener('click',f);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+A('a[href="#coin"],a[href="#preuves"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();aller(a.getAttribute('href'),.8)}));
 addEventListener('resize',maj);
 window.__maj=maj;window.__force=(c,v)=>{force[c]=v;maj()};
 maj();d.fonts.ready.then(maj);
