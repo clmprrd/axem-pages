@@ -1,0 +1,205 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Palmako · Le bonheur se construit au jardin (maquette AXEM IA)</title><style>
+@font-face{font-family:T;src:url(fonts/titre.woff2)}@font-face{font-family:X;src:url(fonts/texte.woff2);font-weight:100 900}
+:root{--brun:#512c1c;--vert:#028543;--foret:#0f3d28;--creme:#f5ead6;--nuit:#20140d;--bois:#e3c99a;--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--brun);font:400 18px/1.5 X,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.gros{font-family:T,Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(44px,6.2vw,112px)}
+img{display:block;max-width:100%}a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--vert);outline-offset:3px}
+header{position:fixed;left:0;right:0;top:0;height:72px;z-index:50;background:var(--creme);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:20px;box-shadow:0 1px 0 rgba(81,44,28,.18)}
+header .logo img{height:34px;width:auto}
+header nav{display:flex;gap:28px;font-size:16px;font-weight:600}header nav a{text-decoration:none}
+header .act{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;background:var(--vert);color:#fff;font-weight:700;text-decoration:none;border:0;white-space:nowrap;font-size:17px}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+header .btn{min-height:44px;font-size:16px}@media(max-width:1180px){header nav{display:none}}header .p{display:none}
+/* le madrier : l'objet, partout */
+.mad{position:relative;background:url(img/bois.jpg) center/auto 100% repeat-x #e6d2ab;
+ clip-path:polygon(0 14%,14px 14%,14px 0,calc(100% - 14px) 0,calc(100% - 14px) 14%,100% 14%,100% 86%,calc(100% - 14px) 86%,calc(100% - 14px) 100%,14px 100%,14px 86%,0 86%)}
+.mad::after{content:"";position:absolute;inset:0;box-shadow:inset 0 5px 0 rgba(255,255,255,.55),inset 0 9px 0 rgba(120,80,35,.18),inset 0 -7px 12px rgba(90,55,20,.34)}
+section{position:relative}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.plein{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 1 accueil */
+#accueil{height:220vh}
+#accueil .scene{background:var(--nuit)}
+#mur{position:absolute;left:0;right:0;top:72px;bottom:0;display:flex;flex-direction:column;z-index:2}
+#mur .mad{flex:1;margin:-1px 0;width:108%;left:-4%;will-change:transform}
+#titre{position:absolute;z-index:3;left:5vw;top:calc(72px + 6vh);color:var(--brun);will-change:transform}
+#titre h1{font-size:clamp(52px,9.2vw,176px);max-width:9.5em}
+#titre h1 span{display:block}
+#titre p{margin-top:22px;font-weight:600;font-size:clamp(18px,1.5vw,24px);max-width:30em}
+#titre .rang{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}#titre .btn.o{background:var(--creme)}
+#legende1{position:absolute;z-index:1;left:5vw;bottom:36px;color:#fff;background:var(--brun);padding:18px 26px;border-radius:6px;max-width:min(560px,90vw)}
+#legende1 b{font:400 clamp(26px,2.6vw,42px)/1.05 T;display:block;margin-bottom:6px}
+/* 2 le coin */
+#coin{height:210vh;background:#fff}
+#coin .scene{background:#fff}
+#coinimg{position:absolute;right:-4vw;bottom:-1px;width:min(64vw,118vh);transform-origin:70% 100%;will-change:transform}
+#coin .txt{position:absolute;left:5vw;top:calc(72px + 6vh);max-width:min(620px,88vw);z-index:2}
+#coin h2{margin-bottom:26px}
+#coin .pts{display:grid;gap:12px;max-width:440px}
+.pt{background:var(--creme);border-left:10px solid var(--vert);padding:14px 20px;font-weight:600;font-size:18px}
+/* 3 épaisseur */
+#epais{height:260vh;background:var(--brun);color:var(--creme)}
+#epais .scene{display:flex;flex-direction:column;padding:calc(72px + 4vh) 5vw 4vh}
+#epais .tete{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#mm{font:400 clamp(80px,13vw,240px)/.85 T;font-variant-numeric:tabular-nums;white-space:nowrap}#mm small{font-size:.34em}
+#jauge{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+#lame{width:100%;height:100px;color:var(--brun)}
+#dit{font-size:clamp(19px,1.8vw,28px);font-weight:600;min-height:3em;max-width:36em}
+#compar{display:flex;gap:1.2vw;align-items:flex-end;margin-top:2vh;height:calc(160px * var(--k,1) + 30px)}
+#compar div{flex:1;text-align:center;font-size:16px;font-weight:700}
+#compar i{display:block;margin:0 auto 6px;width:100%;height:calc(var(--h) * var(--k,1) * 1px);background:url(img/bois.jpg) center/cover;opacity:.3;border-radius:3px}
+#compar .on i{opacity:1;box-shadow:0 0 0 3px var(--creme)}
+.note{font-size:15px;opacity:.85}
+/* 4 teinte */
+#teinte{height:250vh}
+#teinte .couche{position:absolute;inset:0}
+#teinte .couche img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+#lisse{position:absolute;top:0;bottom:0;width:34px;margin-left:-17px;z-index:3;background:url(img/bois.jpg);background-size:auto 100%;box-shadow:0 0 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.5);display:none}
+#teinte .haut{position:absolute;z-index:4;left:5vw;top:calc(72px + 4vh);color:#fff;text-shadow:0 2px 24px rgba(10,30,50,.55);max-width:92vw}
+#teinte .haut p{font-size:clamp(18px,1.5vw,22px);font-weight:600;margin-top:12px;max-width:26em}@media(min-width:821px){#teinte .haut{background:var(--brun);padding:20px 30px 22px;border-radius:6px;text-shadow:none;left:3vw}#teinte .haut h2{font-size:clamp(36px,4.6vw,82px)}}
+#choix{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:28px;width:min(1100px,94vw);display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#choix button{border:0;min-height:74px;padding:8px 10px;font-weight:700;font-size:17px;line-height:1.2;text-align:center}
+#choix button.mad::after{box-shadow:inset 0 5px 0 rgba(255,255,255,.3),inset 0 -7px 12px rgba(0,0,0,.3)}
+#choix button span{position:relative;z-index:1}
+#choix button{transition:transform .35s var(--ease)}
+#choix button.on{transform:translateY(-14px)}
+#choix button.on::before{content:"";position:absolute;left:18px;right:18px;bottom:8px;height:6px;background:var(--vert);z-index:2;border-radius:3px}
+.t0{background-blend-mode:normal}.t1{color:#14100e;background-color:#b9bfc3!important;background-blend-mode:multiply!important}.t2{background-color:#585d61!important;background-blend-mode:multiply!important;color:#fff}.t3{background-color:#f4f3ee!important;background-blend-mode:multiply!important;filter:brightness(1.05)}
+/* 5 bains */
+#bains{height:250vh;background:var(--vert);color:#fff}
+#bains .txt{position:absolute;left:5vw;top:calc(72px + 6vh);max-width:min(480px,90vw);z-index:3}
+#bains h2{margin-bottom:20px}
+#bainnom{margin-top:26px;display:grid;gap:8px}
+#bainnom span{display:block;padding:10px 18px;font-weight:700;font-size:18px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.45);border-radius:5px}
+#bainnom span.on{background:var(--creme);color:var(--brun);box-shadow:none}
+#cuve{position:absolute;right:2vw;bottom:5vh;width:min(62vw,116vh);aspect-ratio:4/3}
+#cuve img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#niveau{position:absolute;left:4%;right:4%;height:26px;margin-top:-13px;z-index:2;display:none}
+/* 6 pièces */
+#pieces{height:270vh;background:var(--nuit);color:var(--creme)}
+#pieces figure{position:absolute;inset:0}
+#pieces figure img{width:100%;height:100%;object-fit:cover}
+#pieces .leg{position:absolute;z-index:4;visibility:hidden;left:5vw;bottom:128px;background:var(--creme);color:var(--brun);padding:20px 28px;border-radius:6px;max-width:min(520px,90vw)}
+#pieces .leg b{font:400 clamp(30px,3.4vw,58px)/1 T;display:block;margin-bottom:8px}
+#pieces .haut{position:absolute;z-index:4;left:5vw;top:calc(72px + 3vh);background:var(--brun);padding:18px 30px 22px;border-radius:6px}
+#pieces .haut h2{font-size:clamp(36px,4.6vw,82px)}
+#envies{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:28px;display:flex;gap:8px;width:min(880px,94vw)}
+#envies button{flex:1;border:0;min-height:74px;font-weight:700;font-size:18px;color:var(--brun);transition:transform .35s var(--ease)}
+#envies button span{position:relative;z-index:1}
+#envies button.on{transform:translateY(-14px)}
+#envies button.on::before{content:"";position:absolute;left:18px;right:18px;bottom:9px;height:6px;background:var(--vert);z-index:2;border-radius:3px}
+/* 7 kit */
+#kit{height:190vh;background:var(--creme)}
+#kit .txt{position:absolute;left:5vw;top:calc(72px + 5vh);right:5vw;display:flex;justify-content:space-between;gap:40px;align-items:flex-start;flex-wrap:wrap}
+#kit h2{max-width:8.5em}#kit p{max-width:28em;font-weight:600;font-size:20px}
+#vues{position:absolute;left:0;right:0;bottom:2vh;height:46vh;display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;padding:0 3vw;gap:1vw}
+#vues figure{text-align:center;font-weight:700;font-size:17px;will-change:transform}
+#vues img{width:100%;height:37vh;object-fit:contain}
+#vues .mad{height:46px;display:flex;align-items:center;justify-content:center}#vues .mad span{position:relative;z-index:1}
+/* 8 preuves */
+#preuves{height:190vh;background:var(--foret);color:var(--creme)}
+#preuves .scene{display:flex;flex-direction:column;justify-content:flex-end;padding:calc(72px + 2vh) 0 0}
+#usine{position:absolute;left:0;right:0;top:0;height:58%;width:100%;object-fit:cover;object-position:50% 70%}
+#preuves .bas{position:relative;height:42%;padding:3vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:2.4vh}
+#preuves h2{font-size:clamp(34px,4.4vw,78px)}
+#chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#chiffres .mad{color:var(--brun);padding:18px 18px 22px;min-height:128px}
+#chiffres .mad>*{position:relative;z-index:1}
+#chiffres b{font:400 clamp(34px,4.4vw,76px)/1 T;display:block;white-space:nowrap}
+#chiffres span{font-weight:700;font-size:16px;line-height:1.3;display:block}
+/* 9 contact */
+#contact{min-height:100vh;min-height:100svh;background:var(--creme);display:flex;flex-direction:column;justify-content:center;padding:104px 5vw 30px;overflow:hidden}
+#contact h2{font-size:clamp(52px,9vw,168px);max-width:9em}
+#empile{margin:4vh 0;display:flex;flex-direction:column;gap:2px}
+#empile>a,#empile>div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 34px;min-height:92px;text-decoration:none;font-weight:700;font-size:clamp(18px,1.8vw,28px);will-change:transform}
+#empile>*>*{position:relative;z-index:1}
+#empile b{font:400 clamp(26px,3vw,50px)/1.05 T}
+#empile .v{background-color:var(--vert);background-blend-mode:multiply;color:#fff}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;font-weight:600;align-items:center}footer img{height:30px}
+@media(max-width:820px){
+ body{font-size:16px}header{height:60px;padding:0 12px}header nav{display:none}header .logo img{height:24px}header .g{display:none}header .p{display:inline}header .act{gap:6px}header .btn{padding:0 12px;font-size:15px}
+ #mur{top:60px}#titre{top:84px;left:6vw;right:6vw}#titre h1{font-size:clamp(46px,14.5vw,80px)}#titre p{font-size:17px}
+ #legende1{bottom:16px;left:4vw;right:4vw;padding:14px 18px}
+ #coin .txt{top:80px;left:6vw;right:6vw}#coin h2{font-size:42px;margin-bottom:14px}#coinimg{width:175vw;right:-38vw}.pt{font-size:16px;padding:9px 14px}#coin .pts{gap:7px}
+ #epais .scene{padding:74px 6vw 16px}#epais h2{font-size:40px}#mm{font-size:92px}#compar{--k:.6}#dit{font-size:17px;min-height:4.6em}#compar div{font-size:15px}
+ #teinte .haut{top:74px}#teinte h2{font-size:44px}#teinte .haut p{font-size:16px}#teinte .scene{background:var(--nuit)}#teinte .couche img{position:absolute;top:34%;height:52%;object-position:37% 60%}#teinte .couche{background:var(--nuit)}
+ #choix{grid-template-columns:1fr 1fr;bottom:14px}#choix button{min-height:56px;font-size:15px}#choix button.on{transform:none}
+ #bains .txt{top:74px;left:6vw;right:6vw}#bains h2{font-size:42px;margin-bottom:10px}#bains p{font-size:16px}#bainnom{grid-template-columns:1fr 1fr;margin-top:14px}#bainnom span{font-size:15px;padding:8px 10px}#cuve{width:112vw;right:-6vw;bottom:2vh}
+ #pieces .haut{top:70px;left:4vw;right:4vw;padding:12px 18px 16px}#pieces h2{font-size:34px!important}#pieces .leg{left:4vw;right:4vw;bottom:152px;padding:14px 18px;font-size:16px}#pieces .leg b{font-size:30px}
+ #envies{flex-wrap:wrap;bottom:14px}#envies button{flex:1 1 40%;min-height:56px;font-size:16px}#envies button.on{transform:none}
+ #kit .txt{top:74px;left:6vw;right:6vw;gap:12px}#kit h2{font-size:40px}#kit p{font-size:16px}
+ #vues{height:auto;bottom:10px;grid-template-columns:1fr 1fr;padding:0 4vw}#vues img{height:20vh}#vues figure:nth-child(2){grid-column:1/-1;grid-row:1}#vues .mad{height:34px;font-size:15px}
+ #usine{height:42%}#preuves .bas{height:58%;gap:12px}#chiffres{grid-template-columns:1fr 1fr}#chiffres .mad{min-height:88px;padding:10px 16px 12px}#chiffres span{font-size:15px}#preuves h2{font-size:34px}
+ #contact{padding:80px 6vw 20px}#contact h2{font-size:52px}#empile{margin:22px 0}#empile>a,#empile>div{min-height:72px;padding:8px 22px;flex-wrap:wrap;gap:2px;font-size:16px}
+}
+@media(max-height:700px) and (max-width:820px){#titre .rang{margin-top:14px}#titre .rang .btn{min-height:44px;padding:0 14px;font-size:15px}#coin h2{font-size:36px}#coin .pts .pt:last-child{display:none}#epais #mm{font-size:72px}#preuves h2{display:none}#vues img{height:17vh}#bains p{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<header><a class="logo" href="#accueil"><img src="img/logo.svg" alt="Palmako"></a><nav><a href="#coin">Le madrier</a><a href="#teinte">Les teintes</a><a href="#pieces">Les pièces</a><a href="#preuves">Palmako</a></nav>
+<div class="act"><a class="btn o" href="tel:+33327205829"><span class="g">+33 3 27 20 58 29</span><span class="p">Appeler</span></a><a class="btn" href="https://www.palmako.ee/fr/trouvez-votre-revendeur-le-plus-proche"><span class="g">Trouver un revendeur</span><span class="p">Revendeur</span></a></div></header>
+<main>
+<section id="accueil"><div class="scene">
+ <img class="plein" src="img/jardin.jpg" alt="Palmako Connect Lenna au jardin, cuisine d'été et studio vitré">
+ <div id="legende1"><b>Palmako Connect Lenna.</b>Une cuisine d'été et une pièce vitrée sous le même toit, en épicéa nordique.</div>
+ <div id="mur" aria-hidden="true"><div class="mad" style="background-position:0px 0"></div><div class="mad" style="background-position:-397px 0"></div><div class="mad" style="background-position:-794px 0"></div><div class="mad" style="background-position:-1191px 0"></div><div class="mad" style="background-position:-1588px 0"></div><div class="mad" style="background-position:-1985px 0"></div><div class="mad" style="background-position:-2382px 0"></div></div>
+ <div id="titre"><h1><span>Le bonheur</span><span>se construit</span><span>au jardin.</span></h1><p>Abris, chalets et pavillons en épicéa nordique, fabriqués en Estonie depuis 1997.</p>
+ <div class="rang"><a class="btn" href="#teinte">Choisir ma teinte</a><a class="btn o" href="#pieces">Quelle pièce vous manque ?</a></div></div>
+</div></section>
+<section id="coin"><div class="scene">
+ <img id="coinimg" src="img/coin.webp" alt="Angle de deux murs en madriers emboîtés, épaisseur 44 mm">
+ <div class="txt"><h2>Le coin qui tient au vent.</h2><div class="pts">
+ <p class="pt">La coupe chalet : les coins résistent mieux au vent et à la pluie.</p>
+ <p class="pt">Double languette à partir de 34 mm d'épaisseur : un abri plus chaud.</p>
+ <p class="pt">La majorité des planchers et panneaux de toiture font 19 mm.</p></div></div>
+</div></section>
+<section id="epais"><div class="scene">
+ <div class="tete"><h2>Quelle<br>épaisseur ?</h2><div id="mm"><span id="mmv">19</span> <small>mm</small></div></div>
+ <div id="jauge"><div class="mad" id="lame"></div></div>
+ <p id="dit">Les chalets de loisir en madriers commencent à 19 mm de paroi.</p>
+ <div id="compar"><div style="--h:19"><i></i>19 mm</div><div style="--h:34"><i></i>34 mm</div><div style="--h:44"><i></i>44 mm</div><div style="--h:70"><i></i>70 mm</div><div style="--h:160"><i></i>160 mm</div></div>
+ <p class="note">Épaisseurs à la même échelle, dessin de principe.</p>
+</div></section>
+<section id="teinte"><div class="scene">
+ <div class="couche"><img src="img/andrea-naturel.jpg" alt="Andrea 11,2 m² en bois naturel"></div>
+ <div class="couche"><img src="img/andrea-clair.jpg" alt="Andrea 11,2 m² gris clair et anthracite"></div>
+ <div class="couche"><img src="img/andrea-fonce.jpg" alt="Andrea 11,2 m² gris foncé et anthracite"></div>
+ <div class="couche"><img src="img/andrea-blanc.jpg" alt="Andrea 11,2 m² blanc et anthracite"></div>
+ <div class="haut"><h2>Choisissez<br>votre teinte.</h2><p>Andrea, 11,2 m². Peinte en usine à l'extérieur, l'intérieur reste en bois.</p></div>
+ <div id="choix"><button class="mad t0" data-i="0"><span>Bois naturel</span></button><button class="mad t1" data-i="1"><span>Gris clair et anthracite</span></button><button class="mad t2" data-i="2"><span>Gris foncé et anthracite</span></button><button class="mad t3" data-i="3"><span>Blanc et anthracite</span></button></div>
+</div></section>
+<section id="bains"><div class="scene">
+ <div class="txt"><h2>Un bain, et le bois change.</h2><p>Pavillon Hanna, 14,1 m². Trois traitements par bain protègent le bois et changent son allure.</p>
+ <div id="bainnom"><span>Bois naturel</span><span>Blanc translucide</span><span>Gris vintage</span><span>Marron</span></div></div>
+ <div id="cuve"><img src="img/hanna-naturel.webp" alt="Pavillon Hanna en bois naturel"><img src="img/hanna-blanc.webp" alt="Pavillon Hanna, bain blanc translucide"><img src="img/hanna-gris.webp" alt="Pavillon Hanna, bain gris vintage"><img src="img/hanna-marron.webp" alt="Pavillon Hanna, bain marron"></div>
+</div></section>
+<section id="pieces"><div class="scene">
+ <figure id="p0"><img src="img/bureau.jpg" alt="Bureau dans un Lenna vitré"></figure>
+ <figure id="p1"><img src="img/chambre.jpg" alt="Chambre dans une Andrea"></figure>
+ <figure id="p2"><img src="img/sejour.jpg" alt="Séjour d'une tiny house Johanna"></figure>
+ <figure id="p3"><img src="img/salon.jpg" alt="Salon dans un pavillon Hanna"></figure>
+ <div class="leg"><b>Le bureau.</b>Palmako Connect Lenna, 24,9 m². Se détendre ou travailler.</div><div class="leg"><b>La chambre d'amis.</b>Andrea, 11,2 m², madriers de 44 mm et porte coulissante.</div><div class="leg"><b>Le séjour.</b>Tiny house Johanna, 31,8 m². Des murs de 160 mm.</div><div class="leg"><b>Le salon d'été.</b>Pavillon Hanna, 14,1 m². Pour réunir la famille et les amis.</div>
+ <div class="haut"><h2>Une pièce de plus.</h2></div>
+ <div id="envies"><button class="mad" data-i="0"><span>Travailler</span></button><button class="mad" data-i="1"><span>Dormir</span></button><button class="mad" data-i="2"><span>Vivre</span></button><button class="mad" data-i="3"><span>Recevoir</span></button></div>
+</div></section>
+<section id="kit"><div class="scene">
+ <div class="txt"><h2>Livré en kit, monté à deux.</h2><p>Madriers, plancher, toit, portes et fenêtres : le pack contient tout, avec la notice en plusieurs langues. Prévoyez une personne pour vous aider, un niveau et une échelle double.</p></div>
+ <div id="vues"><figure><img src="img/vue-a.webp" alt="Andrea vue de dessus"><div class="mad"><span>Andrea, 11,2 m²</span></div></figure><figure><img src="img/vue-j.webp" alt="Johanna vue de dessus"><div class="mad"><span>Johanna, 31,8 m²</span></div></figure><figure><img src="img/vue-h.webp" alt="Hanna vue de dessus"><div class="mad"><span>Hanna, 14,1 m²</span></div></figure></div>
+</div></section>
+<section id="preuves"><div class="scene">
+ <img id="usine" src="img/usine.jpg" alt="Usine Palmako de Põltsamaa, en Estonie">
+ <div class="bas"><h2>Quatre usines en Estonie.</h2>
+ <div id="chiffres"><div class="mad"><b>65 000</b><span>abris de jardin et maisons par an</span></div><div class="mad"><b>1997</b><span>année de fondation de Palmako</span></div><div class="mad"><b>93 %</b><span>de la production exportée</span></div><div class="mad"><b>5 ans</b><span>de garantie sur les abris et chalets. Bois FSC et PEFC.</span></div></div></div>
+</div></section>
+<section id="contact">
+ <h2>Et chez vous, on construit quoi ?</h2>
+ <div id="empile"><a class="mad v" href="https://www.palmako.ee/fr/trouvez-votre-revendeur-le-plus-proche"><b>Trouver mon revendeur</b><span>Voir les magasins et sites →</span></a>
+ <a class="mad" href="tel:+33327205829"><b>+33 3 27 20 58 29</b><span>Palmako France, Valenciennes</span></a>
+ <a class="mad" href="mailto:france@palmako.ee?subject=Mon%20projet%20au%20jardin"><b>france@palmako.ee</b><span>360 rue Marc Lefrancq, 59300 Valenciennes</span></a></div>
+ <footer><img src="img/logo.svg" alt="Palmako"><span>Maquette proposée par AXEM IA, non officielle. Photos et textes de Palmako.</span></footer>
+</section>
+</main>
+<script src="js/madrier.js"></script></body></html>
