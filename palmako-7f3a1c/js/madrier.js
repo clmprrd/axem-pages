@@ -12,7 +12,7 @@ function maj(){const W=innerWidth,H=innerHeight,tel=W<=820;
  /* 1 : le mur s'ouvre, une lame à gauche, une à droite */
  {const{p}=P('#accueil');const ouvre=[.10,.0,.20,.04,.14,.02,.08];const depart=tel?[0,0,0,0,-112,-112,-112]:[-42,-47,-43,-48,-45,-68,-96];mur.forEach((m,i)=>{const k=io(pr(p,.03+ouvre[i]*1.4,.42+ouvre[i]*1.4));m.style.transform=`translateX(${mix(depart[i],-112,k)}%)`});
   const t=io(pr(p,.02,.3));titre.style.transform=`translateY(${-t*H*.9}px)`;titre.style.visibility=t<1?'visible':'hidden';leg.style.visibility=p>.55?'visible':'hidden';leg.style.transform=`translateY(${(1-eo(pr(p,.55,.75)))*220}px)`;
-  const pl=Q('#accueil .plein');pl.style.transform=`scale(${1.09-.09*io(pr(p,0,.9))})`;/* téléphone : la photo monte avec le titre, jamais de vide au-dessus */const u=io(pr(p,0,.06));pl.style.top=tel?59*(1-u)+"%":"";pl.style.height=tel?41+59*u+"%":""}
+  const pl=Q('#accueil .plein');pl.style.transform=`scale(${1.09-.09*io(pr(p,0,.9))})`;/* téléphone : la photo monte avec le titre, jamais de vide au-dessus */const u=io(pr(p,0,.06));pl.style.top=tel?`calc(${59*(1-u)}% + ${72*u}px)`:"";pl.style.height=tel?"41%":""}
  /* 2 : le coin avance */
  {const{p,e}=P('#coin');coin.style.transform=`translate(${(1-eo(e))*30}vw,0) scale(${1+.22*io(p)})`;pts.forEach((x,i)=>{const k=eo(pr(p,.04+i*.2,.3+i*.2));x.style.transform=`translateX(${(k-1)*60}px)`;x.style.opacity=k})}
  /* 3 : la lame grossit à l'échelle */
